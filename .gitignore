@@ -1,0 +1,8 @@
+target/
+.settings/
+.classpath
+.project
+*.class
+# report build intermediates
+docs/report/figures/ui/*.png
+docs/report/src/pages_pass1.json

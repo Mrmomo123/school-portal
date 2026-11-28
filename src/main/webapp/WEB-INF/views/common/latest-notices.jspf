@@ -1,0 +1,13 @@
+<%-- Latest notices panel used on dashboards (statically included). --%>
+<div class="section-title"><h2><svg class="ic"><use href="#i-megaphone"/></svg>Latest Notices</h2><a href="${ctx}/notices">View all &rarr;</a></div>
+<div class="card" style="padding:0">
+    <c:forEach var="n" items="${latestNotices}">
+        <a class="notice-item" href="${ctx}/notices/view?id=${n.noticeId}">
+            <div class="t"><c:if test="${n.pinned}"><span class="pin">&#128204;</span> </c:if><c:out value="${n.title}" /></div>
+            <div class="m"><span class="badge"><c:out value="${n.categoryLabel}" /></span>
+                <span class="badge ${n.schoolWide ? 'green' : ''}"><c:out value="${n.audienceLabel}" /></span>
+                &middot; <fmt:formatDate value="${n.postedDate}" pattern="dd MMM yyyy" /></div>
+        </a>
+    </c:forEach>
+    <c:if test="${empty latestNotices}"><div class="empty">No notices yet.</div></c:if>
+</div>

@@ -1,0 +1,2117 @@
+{
+ "tables": [
+  "assessments",
+  "classes",
+  "departments",
+  "doubts",
+  "doubt_replies",
+  "doubt_upvotes",
+  "grievances",
+  "grievance_updates",
+  "notes",
+  "notices",
+  "notifications",
+  "parent_notifications",
+  "remarks",
+  "results",
+  "students",
+  "subjects",
+  "teachers",
+  "teacher_assignments",
+  "timetable",
+  "timetable_changes",
+  "users"
+ ],
+ "columns": {
+  "assessments": [
+   {
+    "name": "assessment_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "class_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "subject_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "title",
+    "type": "varchar(100)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "exam_type",
+    "type": "enum('CLASS_TEST','UNIT_TEST','MID_TERM','FINAL')",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "exam_date",
+    "type": "date",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "max_marks",
+    "type": "decimal(5,1)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "published",
+    "type": "tinyint(1)",
+    "null": "NO",
+    "key": "",
+    "default": "0",
+    "extra": ""
+   },
+   {
+    "name": "published_at",
+    "type": "timestamp",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "created_by",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   }
+  ],
+  "classes": [
+   {
+    "name": "class_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "class_name",
+    "type": "varchar(20)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "section",
+    "type": "varchar(5)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "teacher_id",
+    "type": "int(11)",
+    "null": "YES",
+    "key": "MUL",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "departments": [
+   {
+    "name": "dept_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "dept_name",
+    "type": "varchar(100)",
+    "null": "NO",
+    "key": "UNI",
+    "default": "",
+    "extra": ""
+   }
+  ],
+  "doubts": [
+   {
+    "name": "doubt_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "class_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "subject_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "student_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "title",
+    "type": "varchar(200)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "status",
+    "type": "enum('OPEN','RESOLVED')",
+    "null": "NO",
+    "key": "",
+    "default": "'OPEN'",
+    "extra": ""
+   },
+   {
+    "name": "file_name",
+    "type": "varchar(255)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "stored_name",
+    "type": "varchar(100)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "file_size",
+    "type": "bigint(20)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   },
+   {
+    "name": "resolved_at",
+    "type": "timestamp",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "doubt_replies": [
+   {
+    "name": "reply_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "doubt_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "user_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "content",
+    "type": "text",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "is_accepted",
+    "type": "tinyint(1)",
+    "null": "NO",
+    "key": "",
+    "default": "0",
+    "extra": ""
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   }
+  ],
+  "doubt_upvotes": [
+   {
+    "name": "doubt_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "user_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": ""
+   }
+  ],
+  "grievances": [
+   {
+    "name": "grievance_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "student_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "title",
+    "type": "varchar(200)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "category",
+    "type": "enum('ACADEMIC','INFRASTRUCTURE','TRANSPORT','CANTEEN','SAFETY','OTHER')",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "is_anonymous",
+    "type": "tinyint(1)",
+    "null": "NO",
+    "key": "",
+    "default": "0",
+    "extra": ""
+   },
+   {
+    "name": "status",
+    "type": "enum('SUBMITTED','UNDER_REVIEW','FORWARDED','RESOLVED','REJECTED','WITHDRAWN')",
+    "null": "NO",
+    "key": "MUL",
+    "default": "'SUBMITTED'",
+    "extra": ""
+   },
+   {
+    "name": "priority",
+    "type": "enum('LOW','MEDIUM','HIGH')",
+    "null": "NO",
+    "key": "",
+    "default": "'MEDIUM'",
+    "extra": ""
+   },
+   {
+    "name": "routed_to",
+    "type": "varchar(100)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "file_name",
+    "type": "varchar(255)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "stored_name",
+    "type": "varchar(100)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "file_size",
+    "type": "bigint(20)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "submission_date",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "closed_at",
+    "type": "timestamp",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "grievance_updates": [
+   {
+    "name": "update_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "grievance_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "user_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "old_status",
+    "type": "varchar(20)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "new_status",
+    "type": "varchar(20)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "remark",
+    "type": "text",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   }
+  ],
+  "notes": [
+   {
+    "name": "note_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "class_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "subject_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "title",
+    "type": "varchar(200)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "content",
+    "type": "text",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "file_name",
+    "type": "varchar(255)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "stored_name",
+    "type": "varchar(100)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "file_size",
+    "type": "bigint(20)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "content_type",
+    "type": "varchar(100)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "uploaded_by",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "upload_date",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   },
+   {
+    "name": "status",
+    "type": "enum('PENDING','APPROVED','REJECTED')",
+    "null": "NO",
+    "key": "",
+    "default": "'PENDING'",
+    "extra": ""
+   },
+   {
+    "name": "reviewed_by",
+    "type": "int(11)",
+    "null": "YES",
+    "key": "MUL",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "reviewed_at",
+    "type": "timestamp",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "review_comment",
+    "type": "varchar(500)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "notices": [
+   {
+    "name": "notice_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "title",
+    "type": "varchar(200)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "content",
+    "type": "text",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "category",
+    "type": "enum('GENERAL','ACADEMIC','EXAM','EVENT','COMPETITION','CLUB','SPORTS','HOLIDAY')",
+    "null": "NO",
+    "key": "",
+    "default": "'GENERAL'",
+    "extra": ""
+   },
+   {
+    "name": "scope",
+    "type": "enum('SCHOOL','CLASS')",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "class_id",
+    "type": "int(11)",
+    "null": "YES",
+    "key": "MUL",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "subject_id",
+    "type": "int(11)",
+    "null": "YES",
+    "key": "MUL",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "pinned",
+    "type": "tinyint(1)",
+    "null": "NO",
+    "key": "",
+    "default": "0",
+    "extra": ""
+   },
+   {
+    "name": "expiry_date",
+    "type": "date",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "file_name",
+    "type": "varchar(255)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "stored_name",
+    "type": "varchar(100)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "file_size",
+    "type": "bigint(20)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "posted_by",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "posted_date",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "notifications": [
+   {
+    "name": "notification_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "user_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "message",
+    "type": "varchar(500)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "link",
+    "type": "varchar(255)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "is_read",
+    "type": "tinyint(1)",
+    "null": "NO",
+    "key": "",
+    "default": "0",
+    "extra": ""
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   }
+  ],
+  "parent_notifications": [
+   {
+    "name": "notification_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "remark_id",
+    "type": "int(11)",
+    "null": "YES",
+    "key": "MUL",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "student_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "phone",
+    "type": "varchar(20)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "message",
+    "type": "varchar(480)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "channel",
+    "type": "enum('SMS')",
+    "null": "NO",
+    "key": "",
+    "default": "'SMS'",
+    "extra": ""
+   },
+   {
+    "name": "status",
+    "type": "enum('PENDING','SENDING','SENT','FAILED','SKIPPED')",
+    "null": "NO",
+    "key": "MUL",
+    "default": "'PENDING'",
+    "extra": ""
+   },
+   {
+    "name": "simulated",
+    "type": "tinyint(1)",
+    "null": "NO",
+    "key": "",
+    "default": "0",
+    "extra": ""
+   },
+   {
+    "name": "attempts",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "",
+    "default": "0",
+    "extra": ""
+   },
+   {
+    "name": "next_attempt_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   },
+   {
+    "name": "provider_response",
+    "type": "varchar(500)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   },
+   {
+    "name": "sent_at",
+    "type": "timestamp",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "remarks": [
+   {
+    "name": "remark_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "student_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "teacher_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "subject_id",
+    "type": "int(11)",
+    "null": "YES",
+    "key": "MUL",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "remark_type",
+    "type": "enum('APPRECIATION','ACADEMIC','HOMEWORK','BEHAVIOUR','ATTENDANCE','GENERAL')",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "content",
+    "type": "varchar(500)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "notify_parent",
+    "type": "tinyint(1)",
+    "null": "NO",
+    "key": "",
+    "default": "1",
+    "extra": ""
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   },
+   {
+    "name": "seen_at",
+    "type": "timestamp",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "results": [
+   {
+    "name": "result_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "assessment_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "student_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "marks",
+    "type": "decimal(5,1)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "is_absent",
+    "type": "tinyint(1)",
+    "null": "NO",
+    "key": "",
+    "default": "0",
+    "extra": ""
+   },
+   {
+    "name": "grade",
+    "type": "varchar(3)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "remarks",
+    "type": "varchar(200)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "teacher_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": "on update current_timestamp()"
+   }
+  ],
+  "students": [
+   {
+    "name": "student_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "roll_number",
+    "type": "varchar(20)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "class_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "is_cr",
+    "type": "tinyint(1)",
+    "null": "NO",
+    "key": "",
+    "default": "0",
+    "extra": ""
+   },
+   {
+    "name": "parent_name",
+    "type": "varchar(100)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "parent_phone",
+    "type": "varchar(15)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "subjects": [
+   {
+    "name": "subject_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "name",
+    "type": "varchar(100)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "dept_id",
+    "type": "int(11)",
+    "null": "YES",
+    "key": "MUL",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "teachers": [
+   {
+    "name": "teacher_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "dept_id",
+    "type": "int(11)",
+    "null": "YES",
+    "key": "MUL",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "teacher_assignments": [
+   {
+    "name": "assignment_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "teacher_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "class_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "subject_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   }
+  ],
+  "timetable": [
+   {
+    "name": "timetable_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "class_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "day_of_week",
+    "type": "tinyint(4)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "start_time",
+    "type": "time",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "end_time",
+    "type": "time",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "subject_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "teacher_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "room",
+    "type": "varchar(30)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "timetable_changes": [
+   {
+    "name": "change_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "timetable_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "change_date",
+    "type": "date",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "change_type",
+    "type": "enum('SUBSTITUTION','CANCELLED','ROOM_CHANGE')",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "substitute_teacher_id",
+    "type": "int(11)",
+    "null": "YES",
+    "key": "MUL",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "new_room",
+    "type": "varchar(30)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "note",
+    "type": "varchar(300)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "created_by",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "MUL",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   }
+  ],
+  "users": [
+   {
+    "name": "user_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "PRI",
+    "default": "",
+    "extra": "auto_increment"
+   },
+   {
+    "name": "name",
+    "type": "varchar(100)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "email",
+    "type": "varchar(150)",
+    "null": "NO",
+    "key": "UNI",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "password_hash",
+    "type": "varchar(255)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "phone",
+    "type": "varchar(15)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "role",
+    "type": "enum('STUDENT','TEACHER','ADMIN')",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "active",
+    "type": "tinyint(1)",
+    "null": "NO",
+    "key": "",
+    "default": "1",
+    "extra": ""
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   },
+   {
+    "name": "last_login",
+    "type": "timestamp",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   }
+  ],
+  "v_grievance_report": [
+   {
+    "name": "grievance_id",
+    "type": "int(11)",
+    "null": "NO",
+    "key": "",
+    "default": "0",
+    "extra": ""
+   },
+   {
+    "name": "title",
+    "type": "varchar(200)",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "category",
+    "type": "enum('ACADEMIC','INFRASTRUCTURE','TRANSPORT','CANTEEN','SAFETY','OTHER')",
+    "null": "NO",
+    "key": "",
+    "default": "",
+    "extra": ""
+   },
+   {
+    "name": "status",
+    "type": "enum('SUBMITTED','UNDER_REVIEW','FORWARDED','RESOLVED','REJECTED','WITHDRAWN')",
+    "null": "NO",
+    "key": "",
+    "default": "'SUBMITTED'",
+    "extra": ""
+   },
+   {
+    "name": "priority",
+    "type": "enum('LOW','MEDIUM','HIGH')",
+    "null": "NO",
+    "key": "",
+    "default": "'MEDIUM'",
+    "extra": ""
+   },
+   {
+    "name": "routed_to",
+    "type": "varchar(100)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "submission_date",
+    "type": "timestamp",
+    "null": "NO",
+    "key": "",
+    "default": "current_timestamp()",
+    "extra": ""
+   },
+   {
+    "name": "closed_at",
+    "type": "timestamp",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   },
+   {
+    "name": "student_id",
+    "type": "int(11)",
+    "null": "YES",
+    "key": "",
+    "default": "NULL",
+    "extra": ""
+   }
+  ]
+ },
+ "fks": [
+  [
+   "grievance_updates",
+   "grievance_id",
+   "grievances",
+   "grievance_id",
+   "fk_gu_griev",
+   "CASCADE"
+  ],
+  [
+   "grievance_updates",
+   "user_id",
+   "users",
+   "user_id",
+   "fk_gu_user",
+   "CASCADE"
+  ],
+  [
+   "timetable",
+   "class_id",
+   "classes",
+   "class_id",
+   "fk_tt_class",
+   "CASCADE"
+  ],
+  [
+   "timetable",
+   "subject_id",
+   "subjects",
+   "subject_id",
+   "fk_tt_subject",
+   "RESTRICT"
+  ],
+  [
+   "timetable",
+   "teacher_id",
+   "teachers",
+   "teacher_id",
+   "fk_tt_teacher",
+   "RESTRICT"
+  ],
+  [
+   "subjects",
+   "dept_id",
+   "departments",
+   "dept_id",
+   "fk_subject_dept",
+   "SET NULL"
+  ],
+  [
+   "notices",
+   "posted_by",
+   "users",
+   "user_id",
+   "fk_notice_author",
+   "RESTRICT"
+  ],
+  [
+   "notices",
+   "class_id",
+   "classes",
+   "class_id",
+   "fk_notice_class",
+   "CASCADE"
+  ],
+  [
+   "notices",
+   "subject_id",
+   "subjects",
+   "subject_id",
+   "fk_notice_subject",
+   "SET NULL"
+  ],
+  [
+   "parent_notifications",
+   "remark_id",
+   "remarks",
+   "remark_id",
+   "fk_pn_remark",
+   "SET NULL"
+  ],
+  [
+   "parent_notifications",
+   "student_id",
+   "students",
+   "student_id",
+   "fk_pn_student",
+   "CASCADE"
+  ],
+  [
+   "students",
+   "class_id",
+   "classes",
+   "class_id",
+   "fk_student_class",
+   "RESTRICT"
+  ],
+  [
+   "students",
+   "student_id",
+   "users",
+   "user_id",
+   "fk_student_user",
+   "CASCADE"
+  ],
+  [
+   "doubt_upvotes",
+   "doubt_id",
+   "doubts",
+   "doubt_id",
+   "fk_vote_doubt",
+   "CASCADE"
+  ],
+  [
+   "doubt_upvotes",
+   "user_id",
+   "users",
+   "user_id",
+   "fk_vote_user",
+   "CASCADE"
+  ],
+  [
+   "remarks",
+   "student_id",
+   "students",
+   "student_id",
+   "fk_remark_student",
+   "CASCADE"
+  ],
+  [
+   "remarks",
+   "subject_id",
+   "subjects",
+   "subject_id",
+   "fk_remark_subject",
+   "SET NULL"
+  ],
+  [
+   "remarks",
+   "teacher_id",
+   "users",
+   "user_id",
+   "fk_remark_teacher",
+   "RESTRICT"
+  ],
+  [
+   "teacher_assignments",
+   "class_id",
+   "classes",
+   "class_id",
+   "fk_ta_class",
+   "CASCADE"
+  ],
+  [
+   "teacher_assignments",
+   "subject_id",
+   "subjects",
+   "subject_id",
+   "fk_ta_subject",
+   "CASCADE"
+  ],
+  [
+   "teacher_assignments",
+   "teacher_id",
+   "teachers",
+   "teacher_id",
+   "fk_ta_teacher",
+   "CASCADE"
+  ],
+  [
+   "grievances",
+   "student_id",
+   "students",
+   "student_id",
+   "fk_griev_student",
+   "CASCADE"
+  ],
+  [
+   "classes",
+   "teacher_id",
+   "teachers",
+   "teacher_id",
+   "fk_class_teacher",
+   "SET NULL"
+  ],
+  [
+   "results",
+   "assessment_id",
+   "assessments",
+   "assessment_id",
+   "fk_result_assess",
+   "CASCADE"
+  ],
+  [
+   "results",
+   "student_id",
+   "students",
+   "student_id",
+   "fk_result_student",
+   "CASCADE"
+  ],
+  [
+   "results",
+   "teacher_id",
+   "users",
+   "user_id",
+   "fk_result_teacher",
+   "RESTRICT"
+  ],
+  [
+   "teachers",
+   "dept_id",
+   "departments",
+   "dept_id",
+   "fk_teacher_dept",
+   "SET NULL"
+  ],
+  [
+   "teachers",
+   "teacher_id",
+   "users",
+   "user_id",
+   "fk_teacher_user",
+   "CASCADE"
+  ],
+  [
+   "notifications",
+   "user_id",
+   "users",
+   "user_id",
+   "fk_notif_user",
+   "CASCADE"
+  ],
+  [
+   "doubts",
+   "class_id",
+   "classes",
+   "class_id",
+   "fk_doubt_class",
+   "CASCADE"
+  ],
+  [
+   "doubts",
+   "student_id",
+   "students",
+   "student_id",
+   "fk_doubt_student",
+   "CASCADE"
+  ],
+  [
+   "doubts",
+   "subject_id",
+   "subjects",
+   "subject_id",
+   "fk_doubt_subject",
+   "RESTRICT"
+  ],
+  [
+   "notes",
+   "class_id",
+   "classes",
+   "class_id",
+   "fk_note_class",
+   "RESTRICT"
+  ],
+  [
+   "notes",
+   "reviewed_by",
+   "users",
+   "user_id",
+   "fk_note_reviewer",
+   "SET NULL"
+  ],
+  [
+   "notes",
+   "subject_id",
+   "subjects",
+   "subject_id",
+   "fk_note_subject",
+   "RESTRICT"
+  ],
+  [
+   "notes",
+   "uploaded_by",
+   "users",
+   "user_id",
+   "fk_note_uploader",
+   "RESTRICT"
+  ],
+  [
+   "doubt_replies",
+   "doubt_id",
+   "doubts",
+   "doubt_id",
+   "fk_reply_doubt",
+   "CASCADE"
+  ],
+  [
+   "doubt_replies",
+   "user_id",
+   "users",
+   "user_id",
+   "fk_reply_user",
+   "CASCADE"
+  ],
+  [
+   "timetable_changes",
+   "created_by",
+   "users",
+   "user_id",
+   "fk_tc_author",
+   "RESTRICT"
+  ],
+  [
+   "timetable_changes",
+   "timetable_id",
+   "timetable",
+   "timetable_id",
+   "fk_tc_slot",
+   "CASCADE"
+  ],
+  [
+   "timetable_changes",
+   "substitute_teacher_id",
+   "teachers",
+   "teacher_id",
+   "fk_tc_sub",
+   "SET NULL"
+  ],
+  [
+   "assessments",
+   "class_id",
+   "classes",
+   "class_id",
+   "fk_assess_class",
+   "CASCADE"
+  ],
+  [
+   "assessments",
+   "created_by",
+   "users",
+   "user_id",
+   "fk_assess_creator",
+   "RESTRICT"
+  ],
+  [
+   "assessments",
+   "subject_id",
+   "subjects",
+   "subject_id",
+   "fk_assess_subject",
+   "RESTRICT"
+  ]
+ ],
+ "unique": [
+  [
+   "classes",
+   "uk_class",
+   "class_name,section"
+  ],
+  [
+   "departments",
+   "dept_name",
+   "dept_name"
+  ],
+  [
+   "results",
+   "uk_result",
+   "assessment_id,student_id"
+  ],
+  [
+   "students",
+   "uk_roll",
+   "class_id,roll_number"
+  ],
+  [
+   "teacher_assignments",
+   "uk_assignment",
+   "class_id,subject_id"
+  ],
+  [
+   "timetable_changes",
+   "uk_change",
+   "timetable_id,change_date"
+  ],
+  [
+   "users",
+   "email",
+   "email"
+  ]
+ ],
+ "index": [
+  [
+   "assessments",
+   "fk_assess_creator",
+   "created_by"
+  ],
+  [
+   "assessments",
+   "fk_assess_subject",
+   "subject_id"
+  ],
+  [
+   "assessments",
+   "idx_assess_class",
+   "class_id,subject_id"
+  ],
+  [
+   "classes",
+   "fk_class_teacher",
+   "teacher_id"
+  ],
+  [
+   "doubts",
+   "fk_doubt_student",
+   "student_id"
+  ],
+  [
+   "doubts",
+   "fk_doubt_subject",
+   "subject_id"
+  ],
+  [
+   "doubts",
+   "idx_doubt_class",
+   "class_id,subject_id,status"
+  ],
+  [
+   "doubt_replies",
+   "fk_reply_user",
+   "user_id"
+  ],
+  [
+   "doubt_replies",
+   "idx_reply_doubt",
+   "doubt_id"
+  ],
+  [
+   "doubt_upvotes",
+   "fk_vote_user",
+   "user_id"
+  ],
+  [
+   "grievances",
+   "idx_griev_status",
+   "status"
+  ],
+  [
+   "grievances",
+   "idx_griev_student",
+   "student_id"
+  ],
+  [
+   "grievance_updates",
+   "fk_gu_user",
+   "user_id"
+  ],
+  [
+   "grievance_updates",
+   "idx_gu_griev",
+   "grievance_id"
+  ],
+  [
+   "notes",
+   "fk_note_reviewer",
+   "reviewed_by"
+  ],
+  [
+   "notes",
+   "fk_note_subject",
+   "subject_id"
+  ],
+  [
+   "notes",
+   "fk_note_uploader",
+   "uploaded_by"
+  ],
+  [
+   "notes",
+   "idx_notes_class_status",
+   "class_id,status"
+  ],
+  [
+   "notices",
+   "fk_notice_author",
+   "posted_by"
+  ],
+  [
+   "notices",
+   "fk_notice_class",
+   "class_id"
+  ],
+  [
+   "notices",
+   "fk_notice_subject",
+   "subject_id"
+  ],
+  [
+   "notices",
+   "idx_notice_scope",
+   "scope,class_id"
+  ],
+  [
+   "notifications",
+   "idx_notif_user",
+   "user_id,is_read"
+  ],
+  [
+   "parent_notifications",
+   "fk_pn_remark",
+   "remark_id"
+  ],
+  [
+   "parent_notifications",
+   "fk_pn_student",
+   "student_id"
+  ],
+  [
+   "parent_notifications",
+   "idx_pn_status",
+   "status,next_attempt_at"
+  ],
+  [
+   "remarks",
+   "fk_remark_subject",
+   "subject_id"
+  ],
+  [
+   "remarks",
+   "idx_remark_student",
+   "student_id,created_at"
+  ],
+  [
+   "remarks",
+   "idx_remark_teacher",
+   "teacher_id"
+  ],
+  [
+   "results",
+   "fk_result_teacher",
+   "teacher_id"
+  ],
+  [
+   "results",
+   "idx_result_student",
+   "student_id"
+  ],
+  [
+   "subjects",
+   "fk_subject_dept",
+   "dept_id"
+  ],
+  [
+   "teachers",
+   "fk_teacher_dept",
+   "dept_id"
+  ],
+  [
+   "teacher_assignments",
+   "fk_ta_subject",
+   "subject_id"
+  ],
+  [
+   "teacher_assignments",
+   "fk_ta_teacher",
+   "teacher_id"
+  ],
+  [
+   "timetable",
+   "fk_tt_subject",
+   "subject_id"
+  ],
+  [
+   "timetable",
+   "idx_tt_class",
+   "class_id,day_of_week"
+  ],
+  [
+   "timetable",
+   "idx_tt_teacher",
+   "teacher_id,day_of_week"
+  ],
+  [
+   "timetable_changes",
+   "fk_tc_author",
+   "created_by"
+  ],
+  [
+   "timetable_changes",
+   "fk_tc_sub",
+   "substitute_teacher_id"
+  ],
+  [
+   "timetable_changes",
+   "idx_change_date",
+   "change_date"
+  ]
+ ],
+ "checks": [
+  [
+   "timetable",
+   "chk_tt_day",
+   "`day_of_week` between 1 and 6"
+  ],
+  [
+   "timetable",
+   "chk_tt_time",
+   "`start_time` < `end_time`"
+  ],
+  [
+   "assessments",
+   "chk_max_marks",
+   "`max_marks` > 0"
+  ]
+ ],
+ "counts": {
+  "assessments": 4,
+  "classes": 3,
+  "departments": 4,
+  "doubts": 2,
+  "doubt_replies": 2,
+  "doubt_upvotes": 2,
+  "grievances": 2,
+  "grievance_updates": 4,
+  "notes": 2,
+  "notices": 3,
+  "notifications": 0,
+  "parent_notifications": 3,
+  "remarks": 3,
+  "results": 12,
+  "students": 5,
+  "subjects": 8,
+  "teachers": 3,
+  "teacher_assignments": 11,
+  "timetable": 72,
+  "timetable_changes": 0,
+  "users": 9
+ }
+}

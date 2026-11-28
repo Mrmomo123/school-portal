@@ -1,0 +1,1375 @@
+[
+{
+"title": "MODULE 1: Authentication & Roles",
+"tests": [
+[
+"unauthenticated user redirected to login",
+"Pass"
+],
+[
+"wrong password rejected",
+"Pass"
+],
+[
+"POST without CSRF token blocked",
+"Pass"
+],
+[
+"admin -> Administrator Dashboard",
+"Pass"
+],
+[
+"teacher -> Teacher Dashboard",
+"Pass"
+],
+[
+"student -> Student Dashboard",
+"Pass"
+],
+[
+"admin dashboard shows 5 students",
+"Pass"
+],
+[
+"student cannot open admin pages",
+"Pass"
+],
+[
+"teacher cannot open student pages",
+"Pass"
+],
+[
+"admin cannot open teacher pages",
+"Pass"
+],
+[
+"CR sees CR menu",
+"Pass"
+],
+[
+"normal student has no CR menu",
+"Pass"
+],
+[
+"non-CR student cannot open CR upload page",
+"Pass"
+],
+[
+"weak password re-shows form",
+"Pass"
+],
+[
+"duplicate email rejected",
+"Pass"
+],
+[
+"admin creates student",
+"Pass"
+],
+[
+"new student can log in (email case-insensitive)",
+"Pass"
+],
+[
+"deactivated student's live session is ended",
+"Pass"
+],
+[
+"deactivated student cannot log in",
+"Pass"
+],
+[
+"change password needs current password",
+"Pass"
+],
+[
+"student changes own password",
+"Pass"
+],
+[
+"login works with new password",
+"Pass"
+]
+]
+},
+{
+"title": "MODULE 2: Academic Notes",
+"tests": [
+[
+"student sees approved note",
+"Pass"
+],
+[
+"student does NOT see pending CR note",
+"Pass"
+],
+[
+"student of 10-B cannot open 10-A note",
+"Pass"
+],
+[
+"student cannot open pending note directly",
+"Pass"
+],
+[
+"CR: .exe upload rejected",
+"Pass"
+],
+[
+"CR: subject not taught in class rejected",
+"Pass"
+],
+[
+"CR: empty note rejected",
+"Pass"
+],
+[
+"CR uploads notes with file (multipart + CSRF)",
+"Pass"
+],
+[
+"CR upload stored as PENDING",
+"Pass"
+],
+[
+"pending note hidden from class",
+"Pass"
+],
+[
+"admin notes page loads without filters",
+"Pass"
+],
+[
+"physics teacher sees it in Pending Approvals",
+"Pass"
+],
+[
+"physics teacher gets a notification",
+"Pass"
+],
+[
+"unrelated teacher does not see it",
+"Pass"
+],
+[
+"unrelated teacher cannot approve",
+"Pass"
+],
+[
+"reject without reason refused",
+"Pass"
+],
+[
+"teacher rejects CR note with reason",
+"Pass"
+],
+[
+"teacher approves CR note",
+"Pass"
+],
+[
+"approved note now visible to class",
+"Pass"
+],
+[
+"student downloads the file",
+"Pass"
+],
+[
+"download has attachment filename",
+"Pass"
+],
+[
+"other class cannot download",
+"Pass"
+],
+[
+"CR notified of approval",
+"Pass"
+],
+[
+"CR notified of rejection with reason",
+"Pass"
+],
+[
+"CR sees status + teacher comment",
+"Pass"
+],
+[
+"teacher cannot upload for subject not taught",
+"Pass"
+],
+[
+"teacher uploads notes directly",
+"Pass"
+],
+[
+"teacher note visible immediately",
+"Pass"
+],
+[
+"subject filter works",
+"Pass"
+],
+[
+"subject filter excludes other subjects",
+"Pass"
+],
+[
+"admin filters notes by status",
+"Pass"
+],
+[
+"admin deletes a note",
+"Pass"
+],
+[
+"stored file removed from disk too",
+"Pass"
+],
+[
+"bad parameter handled safely",
+"Pass"
+]
+]
+},
+{
+"title": "MODULE 3a: Timetable",
+"tests": [
+[
+"student sees own class timetable",
+"Pass"
+],
+[
+"weekly grid has periods",
+"Pass"
+],
+[
+"student cannot switch to another class",
+"Pass"
+],
+[
+"student has no teacher schedule",
+"Pass"
+],
+[
+"teacher's own weekly schedule",
+"Pass"
+],
+[
+"admin views any class",
+"Pass"
+],
+[
+"student cannot edit timetable",
+"Pass"
+],
+[
+"teacher cannot edit a class they are not class teacher of",
+"Pass"
+],
+[
+"class teacher can edit own class",
+"Pass"
+],
+[
+"class clash blocked",
+"Pass"
+],
+[
+"teacher clash across classes blocked",
+"Pass"
+],
+[
+"end before start rejected",
+"Pass"
+],
+[
+"subject without teacher rejected",
+"Pass"
+],
+[
+"class teacher adds a period",
+"Pass"
+],
+[
+"teacher taken from teaching assignment (Mehta)",
+"Pass"
+],
+[
+"class teacher removes a period",
+"Pass"
+],
+[
+"other teacher cannot delete a period",
+"Pass"
+],
+[
+"teacher can only change own period / own class",
+"Pass"
+],
+[
+"student cannot change timetable",
+"Pass"
+],
+[
+"busy substitute rejected",
+"Pass"
+],
+[
+"date must match the period's weekday",
+"Pass"
+],
+[
+"past dates rejected",
+"Pass"
+],
+[
+"room change needs a room",
+"Pass"
+],
+[
+"admin cancels 9-A period (frees its teacher)",
+"Pass"
+],
+[
+"class teacher assigns the now-free teacher as substitute",
+"Pass"
+],
+[
+"substitution stored",
+"Pass"
+],
+[
+"student timetable shows the substitute",
+"Pass"
+],
+[
+"student sees the change note",
+"Pass"
+],
+[
+"upcoming changes panel shown",
+"Pass"
+],
+[
+"class students notified",
+"Pass"
+],
+[
+"other class not notified",
+"Pass"
+],
+[
+"substitute's schedule shows the covered period",
+"Pass"
+],
+[
+"substitute teacher notified",
+"Pass"
+],
+[
+"admin dashboard lists upcoming changes",
+"Pass"
+],
+[
+"change withdrawn",
+"Pass"
+],
+[
+"students told change was withdrawn",
+"Pass"
+],
+[
+"no open redirect via back parameter",
+"Pass"
+],
+[
+"student dashboard shows today's classes",
+"Pass"
+],
+[
+"teacher dashboard shows today's schedule",
+"Pass"
+]
+]
+},
+{
+"title": "MODULE 3b: Notices",
+"tests": [
+[
+"student sees school-wide notice",
+"Pass"
+],
+[
+"10-A student sees own class notice",
+"Pass"
+],
+[
+"10-B student does not see 10-A notice",
+"Pass"
+],
+[
+"other class cannot open the notice directly",
+"Pass"
+],
+[
+"student cannot open notice form",
+"Pass"
+],
+[
+"student cannot post notices",
+"Pass"
+],
+[
+"category filter shows matching",
+"Pass"
+],
+[
+"category filter hides others",
+"Pass"
+],
+[
+"expired notice hidden from students",
+"Pass"
+],
+[
+"admin still sees expired notice",
+"Pass"
+],
+[
+"teacher cannot post for a class they don't teach",
+"Pass"
+],
+[
+"subject must be taught in the class",
+"Pass"
+],
+[
+"past expiry rejected",
+"Pass"
+],
+[
+"teacher posts class notice with attachment",
+"Pass"
+],
+[
+"teacher notice forced to class-level (not school-wide)",
+"Pass"
+],
+[
+"class students notified of notice",
+"Pass"
+],
+[
+"other class not notified",
+"Pass"
+],
+[
+"student downloads notice attachment",
+"Pass"
+],
+[
+"other class cannot download attachment",
+"Pass"
+],
+[
+"another teacher cannot edit the notice",
+"Pass"
+],
+[
+"author edits notice and removes attachment",
+"Pass"
+],
+[
+"edit saved, attachment removed",
+"Pass"
+],
+[
+"admin posts pinned school-wide notice",
+"Pass"
+],
+[
+"all students notified of school-wide notice",
+"Pass"
+],
+[
+"teachers notified of school-wide notice",
+"Pass"
+],
+[
+"pinned notice listed first",
+"Pass"
+],
+[
+"admin deletes a teacher's notice",
+"Pass"
+],
+[
+"dashboard shows latest notices",
+"Pass"
+],
+[
+"bad category handled safely",
+"Pass"
+]
+]
+},
+{
+"title": "MODULE 4: Doubt Discussion",
+"tests": [
+[
+"student sees class doubts",
+"Pass"
+],
+[
+"answered doubt is marked",
+"Pass"
+],
+[
+"me-too count shown in list",
+"Pass"
+],
+[
+"other class's doubts hidden",
+"Pass"
+],
+[
+"other class cannot open a doubt directly",
+"Pass"
+],
+[
+"teacher of the class sees doubts",
+"Pass"
+],
+[
+"admin can view (monitoring)",
+"Pass"
+],
+[
+"teacher cannot ask a doubt",
+"Pass"
+],
+[
+"admin cannot ask a doubt",
+"Pass"
+],
+[
+"subject must be taught in class",
+"Pass"
+],
+[
+"description required",
+"Pass"
+],
+[
+"student posts doubt with attachment",
+"Pass"
+],
+[
+"doubt tagged by class and subject",
+"Pass"
+],
+[
+"subject teacher notified",
+"Pass"
+],
+[
+"classmate downloads attachment",
+"Pass"
+],
+[
+"other class cannot download attachment",
+"Pass"
+],
+[
+"teacher who doesn't teach the class cannot view",
+"Pass"
+],
+[
+"teacher who doesn't teach the class cannot reply",
+"Pass"
+],
+[
+"other class student cannot reply",
+"Pass"
+],
+[
+"classmate marks 'me too'",
+"Pass"
+],
+[
+"me-too state shown",
+"Pass"
+],
+[
+"author cannot 'me too' own doubt",
+"Pass"
+],
+[
+"'me too' toggles off",
+"Pass"
+],
+[
+"empty reply rejected",
+"Pass"
+],
+[
+"author notified of classmate reply",
+"Pass"
+],
+[
+"author notified of teacher reply",
+"Pass"
+],
+[
+"followers (me-too / repliers) notified",
+"Pass"
+],
+[
+"all replies stored and shown",
+"Pass"
+],
+[
+"teacher reply labelled",
+"Pass"
+],
+[
+"keyword search finds match",
+"Pass"
+],
+[
+"keyword search excludes others",
+"Pass"
+],
+[
+"search with % handled literally",
+"Pass"
+],
+[
+"teacher filter: unanswered by teacher",
+"Pass"
+],
+[
+"teacher-answered doubt excluded from unanswered",
+"Pass"
+],
+[
+"teacher dashboard shows unanswered doubts",
+"Pass"
+],
+[
+"non-author student cannot accept an answer",
+"Pass"
+],
+[
+"author accepts teacher's answer -> resolved",
+"Pass"
+],
+[
+"answer author notified",
+"Pass"
+],
+[
+"accepted answer shown first",
+"Pass"
+],
+[
+"reopen clears accepted answer",
+"Pass"
+],
+[
+"teacher of class marks resolved",
+"Pass"
+],
+[
+"status filter works",
+"Pass"
+],
+[
+"student cannot delete someone else's reply",
+"Pass"
+],
+[
+"student deletes own reply",
+"Pass"
+],
+[
+"author cannot delete once others replied",
+"Pass"
+],
+[
+"teacher of class removes doubt (moderation)",
+"Pass"
+],
+[
+"its replies removed too",
+"Pass"
+],
+[
+"attachment file removed",
+"Pass"
+],
+[
+"HTML in doubts is escaped (no XSS)",
+"Pass"
+],
+[
+"author deletes own unanswered doubt",
+"Pass"
+],
+[
+"admin removes a doubt",
+"Pass"
+],
+[
+"admin dashboard shows open doubts",
+"Pass"
+]
+]
+},
+{
+"title": "MODULE 5: Grievance Redressal",
+"tests": [
+[
+"teacher cannot access grievances",
+"Pass"
+],
+[
+"teacher cannot open a grievance",
+"Pass"
+],
+[
+"student sees own grievance",
+"Pass"
+],
+[
+"own anonymous grievance marked",
+"Pass"
+],
+[
+"student does not see others' grievances",
+"Pass"
+],
+[
+"student cannot open another student's grievance",
+"Pass"
+],
+[
+"admin sees all grievances",
+"Pass"
+],
+[
+"admin sees name for non-anonymous grievance",
+"Pass"
+],
+[
+"anonymous student's name not in admin list",
+"Pass"
+],
+[
+"anonymous student's name not on admin view",
+"Pass"
+],
+[
+"anonymous student's class not on admin view",
+"Pass"
+],
+[
+"admin sees 'Anonymous student'",
+"Pass"
+],
+[
+"category required",
+"Pass"
+],
+[
+"description required",
+"Pass"
+],
+[
+"student submits anonymous grievance with photo",
+"Pass"
+],
+[
+"submission confirmation with reference number",
+"Pass"
+],
+[
+"stored with status (identity kept privately)",
+"Pass"
+],
+[
+"routed to administrator (notified)",
+"Pass"
+],
+[
+"admin notification has no student name",
+"Pass"
+],
+[
+"anonymous identity hidden on admin page",
+"Pass"
+],
+[
+"admin downloads the photo",
+"Pass"
+],
+[
+"student downloads own photo",
+"Pass"
+],
+[
+"other students cannot download",
+"Pass"
+],
+[
+"named grievance shows student and class to admin",
+"Pass"
+],
+[
+"rate limit: max 5 per day",
+"Pass"
+],
+[
+"forwarding needs an authority",
+"Pass"
+],
+[
+"resolving needs a remark",
+"Pass"
+],
+[
+"only listed authorities allowed",
+"Pass"
+],
+[
+"invalid status rejected",
+"Pass"
+],
+[
+"admin marks under review, high priority",
+"Pass"
+],
+[
+"student notified of status change",
+"Pass"
+],
+[
+"admin forwards to an authority",
+"Pass"
+],
+[
+"student sees where it was forwarded",
+"Pass"
+],
+[
+"student sees admin remark in timeline",
+"Pass"
+],
+[
+"student told their name is hidden",
+"Pass"
+],
+[
+"no-op update rejected",
+"Pass"
+],
+[
+"student cannot change status",
+"Pass"
+],
+[
+"admin notified of student follow-up",
+"Pass"
+],
+[
+"student comment shown as 'Anonymous student' to admin",
+"Pass"
+],
+[
+"still no name anywhere on admin page",
+"Pass"
+],
+[
+"student notified of admin message",
+"Pass"
+],
+[
+"cannot withdraw once forwarded",
+"Pass"
+],
+[
+"admin resolves with remark (closed date set)",
+"Pass"
+],
+[
+"student list shows Resolved",
+"Pass"
+],
+[
+"student cannot comment on a closed grievance",
+"Pass"
+],
+[
+"student withdraws a submitted grievance",
+"Pass"
+],
+[
+"admin cannot act on withdrawn grievance",
+"Pass"
+],
+[
+"student cannot withdraw someone else's grievance",
+"Pass"
+],
+[
+"admin filter: open + academic",
+"Pass"
+],
+[
+"filter excludes other categories",
+"Pass"
+],
+[
+"report table shown",
+"Pass"
+],
+[
+"average resolution time computed",
+"Pass"
+],
+[
+"admin dashboard shows open grievances",
+"Pass"
+],
+[
+"update without status/priority handled (no crash)",
+"Pass"
+]
+]
+},
+{
+"title": "MODULE 6: Result Viewing",
+"tests": [
+[
+"student sees subject-wise results",
+"Pass"
+],
+[
+"student sees own marks",
+"Pass"
+],
+[
+"grade shown",
+"Pass"
+],
+[
+"teacher remark shown",
+"Pass"
+],
+[
+"unpublished (draft) results hidden",
+"Pass"
+],
+[
+"other students' remarks not visible",
+"Pass"
+],
+[
+"overall percentage computed",
+"Pass"
+],
+[
+"marked read-only",
+"Pass"
+],
+[
+"each student sees only their own marks",
+"Pass"
+],
+[
+"student cannot open result management",
+"Pass"
+],
+[
+"student cannot open marks sheet",
+"Pass"
+],
+[
+"student cannot modify marks",
+"Pass"
+],
+[
+"student's marks unchanged",
+"Pass"
+],
+[
+"teacher sees assessments of own subjects",
+"Pass"
+],
+[
+"teacher does not see other teachers' subjects",
+"Pass"
+],
+[
+"teacher cannot open another subject's marks",
+"Pass"
+],
+[
+"teacher cannot unpublish another subject",
+"Pass"
+],
+[
+"cannot create for subject not taught",
+"Pass"
+],
+[
+"max marks validated",
+"Pass"
+],
+[
+"date validated",
+"Pass"
+],
+[
+"title required",
+"Pass"
+],
+[
+"teacher creates assessment for 10-B Maths",
+"Pass"
+],
+[
+"marks sheet lists students of the class",
+"Pass"
+],
+[
+"marks above maximum rejected",
+"Pass"
+],
+[
+"non-numeric marks rejected",
+"Pass"
+],
+[
+"more than one decimal rejected",
+"Pass"
+],
+[
+"nothing saved when there are errors",
+"Pass"
+],
+[
+"marks saved, grade calculated (86% = A2)",
+"Pass"
+],
+[
+"draft not visible to student",
+"Pass"
+],
+[
+"teacher publishes",
+"Pass"
+],
+[
+"class notified on publish",
+"Pass"
+],
+[
+"student sees published result",
+"Pass"
+],
+[
+"remark HTML escaped",
+"Pass"
+],
+[
+"teacher corrects marks after publishing",
+"Pass"
+],
+[
+"student notified of corrected marks",
+"Pass"
+],
+[
+"max marks locked once marks entered",
+"Pass"
+],
+[
+"CSV: unknown roll reported",
+"Pass"
+],
+[
+"CSV: out-of-range marks reported",
+"Pass"
+],
+[
+"CSV: duplicate roll reported",
+"Pass"
+],
+[
+"CSV with errors saves nothing",
+"Pass"
+],
+[
+"valid CSV uploaded",
+"Pass"
+],
+[
+"CSV marks, absences and grades stored",
+"Pass"
+],
+[
+"published CSV results visible to student",
+"Pass"
+],
+[
+"unpublished results hidden again",
+"Pass"
+],
+[
+"admin can open any marks sheet",
+"Pass"
+],
+[
+"admin creates assessment for any class",
+"Pass"
+],
+[
+"deleting assessment removes its results",
+"Pass"
+],
+[
+"teacher dashboard shows drafts",
+"Pass"
+]
+]
+},
+{
+"title": "MODULE 7: Remarks and Notification",
+"tests": [
+[
+"student dashboard shows new remarks",
+"Pass"
+],
+[
+"student sees remarks in diary",
+"Pass"
+],
+[
+"unseen remarks highlighted",
+"Pass"
+],
+[
+"parent SMS status shown (honestly marked simulated)",
+"Pass"
+],
+[
+"remarks marked seen after viewing",
+"Pass"
+],
+[
+"no longer 'New' on next visit",
+"Pass"
+],
+[
+"students see only their own remarks",
+"Pass"
+],
+[
+"student cannot write remarks",
+"Pass"
+],
+[
+"student POST rejected",
+"Pass"
+],
+[
+"student cannot see SMS log",
+"Pass"
+],
+[
+"teacher cannot see SMS log",
+"Pass"
+],
+[
+"teacher cannot open a class they don't teach",
+"Pass"
+],
+[
+"teacher cannot remark students of other classes",
+"Pass"
+],
+[
+"error message shown",
+"Pass"
+],
+[
+"student must belong to the chosen class",
+"Pass"
+],
+[
+"subject must be taught by the teacher",
+"Pass"
+],
+[
+"empty remark rejected",
+"Pass"
+],
+[
+"form lists students of the class",
+"Pass"
+],
+[
+"same remark saved for 2 students",
+"Pass"
+],
+[
+"SMS queued and sent in background (simulated)",
+"Pass"
+],
+[
+"parent message composed correctly",
+"Pass"
+],
+[
+"student notified in-app",
+"Pass"
+],
+[
+"simulated SMS written to server log",
+"Pass"
+],
+[
+"teacher told parent has no phone",
+"Pass"
+],
+[
+"SMS skipped when no phone",
+"Pass"
+],
+[
+"student sees parent could not be notified",
+"Pass"
+],
+[
+"no SMS when 'notify parent' unticked",
+"Pass"
+],
+[
+"remark text escaped (no XSS)",
+"Pass"
+],
+[
+"student sees parent was not notified",
+"Pass"
+],
+[
+"class teacher sees other teachers' remarks on own class",
+"Pass"
+],
+[
+"other teachers don't see them",
+"Pass"
+],
+[
+"teacher class filter works",
+"Pass"
+],
+[
+"teacher cannot delete another teacher's remark",
+"Pass"
+],
+[
+"own remark cannot be deleted after 24 hours",
+"Pass"
+],
+[
+"teacher deletes own recent remark",
+"Pass"
+],
+[
+"SMS log entry kept after remark deleted",
+"Pass"
+],
+[
+"admin can delete any remark",
+"Pass"
+],
+[
+"admin SMS log explains simulated mode",
+"Pass"
+],
+[
+"delivery log lists messages",
+"Pass"
+],
+[
+"admin filters remarks by type",
+"Pass"
+],
+[
+"admin dashboard shows failed SMS",
+"Pass"
+]
+]
+},
+{
+"title": "MODULE 7: real HTTP SMS gateway (mock provider)",
+"tests": [
+[
+"unauthenticated user redirected to login",
+"Pass"
+],
+[
+"real gateway: SMS sent (not simulated)",
+"Pass"
+],
+[
+"provider response recorded",
+"Pass"
+],
+[
+"gateway called with API key and parent's number",
+"Pass"
+],
+[
+"gateway received the message text",
+"Pass"
+],
+[
+"gateway error: kept for retry (attempt 1)",
+"Pass"
+],
+[
+"retry scheduled for later (back-off)",
+"Pass"
+],
+[
+"error response recorded",
+"Pass"
+],
+[
+"marked FAILED after 3 attempts",
+"Pass"
+],
+[
+"admin dashboard counts failed SMS",
+"Pass"
+],
+[
+"failed message visible in delivery log",
+"Pass"
+],
+[
+"admin retry delivers the failed SMS",
+"Pass"
+],
+[
+"log page shows real gateway mode",
+"Pass"
+]
+]
+}
+]

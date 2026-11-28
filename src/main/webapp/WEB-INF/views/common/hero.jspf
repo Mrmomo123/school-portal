@@ -1,0 +1,8 @@
+<%-- Greeting banner used on all dashboards. Set heroSub before including. --%>
+<div class="hero">
+    <h1>${greeting}, <c:out value="${me.role == 'ADMIN' ? 'Admin' : me.firstName}" />! &#128075;</h1>
+    <p><c:out value="${heroSub}" /> &middot; <c:out value="${todayLabel}" /></p>
+    <div class="chips">${heroChips}</div>
+    <div class="quote">&#10024; &ldquo;<c:out value="${quote}" />&rdquo; <b>&mdash; <c:out value="${quoteBy}" /></b></div>
+    <svg class="art"><use href="#i-${greetIcon}"/></svg>
+</div>

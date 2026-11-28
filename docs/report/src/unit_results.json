@@ -1,0 +1,338 @@
+[
+{
+"cls": "FileStorageTest",
+"name": "UT-FS-01 Client path is stripped from the file name",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "FileStorageTest",
+"name": "UT-FS-02 Empty upload means no file",
+"time": "0.0",
+"status": "Pass"
+},
+{
+"cls": "FileStorageTest",
+"name": "UT-FS-03 Allowed extensions accepted, others rejected",
+"time": "0.015",
+"status": "Pass"
+},
+{
+"cls": "FileStorageTest",
+"name": "UT-FS-04 Files over 10 MB rejected",
+"time": "0.006",
+"status": "Pass"
+},
+{
+"cls": "FileStorageTest",
+"name": "UT-FS-05 Saved under a random name and can be deleted",
+"time": "0.019",
+"status": "Pass"
+},
+{
+"cls": "FileStorageTest",
+"name": "UT-FS-06 Path traversal in stored name is refused",
+"time": "0.003",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 0% gives E",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 100% gives A1",
+"time": "0.017",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 32.9% gives E",
+"time": "0.002",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 33% gives D",
+"time": "0.0",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 40% gives D",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 41% gives C2",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 50% gives C2",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 51% gives C1",
+"time": "0.0",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 60% gives C1",
+"time": "0.0",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 61% gives B2",
+"time": "0.0",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 70% gives B2",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 71% gives B1",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 80% gives B1",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 81% gives A2",
+"time": "0.0",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 90.9% gives A2",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-01 Grade boundary: 91% gives A1",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "GradeUtilTest",
+"name": "UT-GR-02 Percentage rounded to one decimal place",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "ModelTest",
+"name": "UT-MO-01 Role labels and home pages (inheritance / polymorphism)",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "ModelTest",
+"name": "UT-MO-02 Note file size label",
+"time": "0.003",
+"status": "Pass"
+},
+{
+"cls": "ModelTest",
+"name": "UT-MO-03 Grievance reference, closed states and anonymous label",
+"time": "0.009",
+"status": "Pass"
+},
+{
+"cls": "ModelTest",
+"name": "UT-MO-04 Result percentage, pass and labels",
+"time": "0.002",
+"status": "Pass"
+},
+{
+"cls": "ModelTest",
+"name": "UT-MO-05 Timetable slot overlap check",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "ModelTest",
+"name": "UT-MO-06 One-day change applied to a slot (substitution / room change)",
+"time": "0.025",
+"status": "Pass"
+},
+{
+"cls": "ModelTest",
+"name": "UT-MO-07 Week grid groups slots by time and marks today",
+"time": "0.002",
+"status": "Pass"
+},
+{
+"cls": "ModelTest",
+"name": "UT-MO-08 Notice audience label",
+"time": "0.008",
+"status": "Pass"
+},
+{
+"cls": "PasswordUtilTest",
+"name": "UT-PW-01 Hash has format iterations:salt:hash and is not the plain password",
+"time": "0.051",
+"status": "Pass"
+},
+{
+"cls": "PasswordUtilTest",
+"name": "UT-PW-02 Correct password verifies",
+"time": "0.038",
+"status": "Pass"
+},
+{
+"cls": "PasswordUtilTest",
+"name": "UT-PW-03 Wrong password is rejected",
+"time": "0.082",
+"status": "Pass"
+},
+{
+"cls": "PasswordUtilTest",
+"name": "UT-PW-04 Same password gives different hashes (random salt)",
+"time": "0.039",
+"status": "Pass"
+},
+{
+"cls": "PasswordUtilTest",
+"name": "UT-PW-05 Null or malformed stored value is rejected safely",
+"time": "0.112",
+"status": "Pass"
+},
+{
+"cls": "PasswordUtilTest",
+"name": "UT-PW-06 Seed-data hash for Admin@123 verifies",
+"time": "0.017",
+"status": "Pass"
+},
+{
+"cls": "AuthFilterTest",
+"name": "UT-RB-01 /admin/* only for administrator",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "AuthFilterTest",
+"name": "UT-RB-02 /teacher/* only for teachers",
+"time": "0.0",
+"status": "Pass"
+},
+{
+"cls": "AuthFilterTest",
+"name": "UT-RB-03 /student/* for students including CRs",
+"time": "0.004",
+"status": "Pass"
+},
+{
+"cls": "AuthFilterTest",
+"name": "UT-RB-04 /cr/* only for Class Representatives",
+"time": "0.0",
+"status": "Pass"
+},
+{
+"cls": "AuthFilterTest",
+"name": "UT-RB-05 Shared pages open to every logged-in role",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "SmsGatewayTest",
+"name": "UT-SM-01 Simulated gateway always succeeds and is marked simulated",
+"time": "0.013",
+"status": "Pass"
+},
+{
+"cls": "SmsGatewayTest",
+"name": "UT-SM-02 HTTP gateway sends number, URL-encoded text and API key",
+"time": "0.175",
+"status": "Pass"
+},
+{
+"cls": "SmsGatewayTest",
+"name": "UT-SM-03 HTTP error from provider reported as failure",
+"time": "0.045",
+"status": "Pass"
+},
+{
+"cls": "SmsGatewayTest",
+"name": "UT-SM-04 Missing gateway URL reported as failure, not a crash",
+"time": "0.002",
+"status": "Pass"
+},
+{
+"cls": "ServiceLogicTest",
+"name": "UT-SV-01 Parent phone normalised to +91 format",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "ServiceLogicTest",
+"name": "UT-SV-02 Invalid parent phones rejected (SMS skipped)",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "ServiceLogicTest",
+"name": "UT-SV-03 Week start is the Monday of the week",
+"time": "0.002",
+"status": "Pass"
+},
+{
+"cls": "ServiceLogicTest",
+"name": "UT-SV-04 Bad date parameter falls back to today",
+"time": "0.003",
+"status": "Pass"
+},
+{
+"cls": "ValidatorTest",
+"name": "UT-VA-01 Valid e-mail addresses accepted",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "ValidatorTest",
+"name": "UT-VA-02 Invalid e-mail addresses rejected",
+"time": "0.002",
+"status": "Pass"
+},
+{
+"cls": "ValidatorTest",
+"name": "UT-VA-03 Strong password needs 8+ chars with a letter and a digit",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "ValidatorTest",
+"name": "UT-VA-04 Phone: empty allowed, 7-15 digits allowed, letters rejected",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "ValidatorTest",
+"name": "UT-VA-05 toInt parses numbers and returns null for bad input",
+"time": "0.001",
+"status": "Pass"
+},
+{
+"cls": "ValidatorTest",
+"name": "UT-VA-06 isBlank treats null and whitespace as blank",
+"time": "0.0",
+"status": "Pass"
+}
+]
