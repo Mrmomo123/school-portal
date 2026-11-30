@@ -129,7 +129,7 @@ module.exports = () => {
   ...code(linesBetween('src/main/webapp/WEB-INF/views/doubts/view.jsp', '<h2>${replies.size()}', '<div style="white-space:pre-wrap; line-height:1.6"><c:out value="${r.content}" /></div>')),
 
   h2('4.3 Complete Project Coding'),
-  p(`The full source code is listed below: ${files.length} files with ${loc.toLocaleString('en-IN')} lines (Java, JSP, CSS, XML, properties and the data-generation script), plus the SQL scripts already given in Section 4.1. The files are grouped as configuration, utility classes, model, DAO, service, SMS, filter, listener, controller, views, style sheet and unit tests.${process.env.SHORT ? ' The file icons.jspf is not printed because it only holds the drawings of the free Lucide icons (it is in the source code on the CD).' : ''}`),
+  p(`The full source code is listed below: ${files.length} files with ${loc.toLocaleString('en-IN')} lines (Java, JSP, CSS, XML, properties and the data-generation script), plus the SQL scripts already given in Section 4.1. The files are grouped as configuration, utility classes, model, DAO, service, SMS, filter, listener, controller, views, style sheet and unit tests.${process.env.SHORT ? ' The file icons.jspf is not printed because it only holds the drawings of the free Lucide icons (it is part of the project source code).' : ''}`),
   ...table('Project directory structure', ['Folder', 'Contents'], [
     ['pom.xml', 'Maven build file: dependencies (Jakarta Servlet/JSP API, JSTL, MySQL Connector/J, JUnit 5)'],
     ['db/', 'schema.sql, seed.sql, access_rights.sql, tools/generate_timetable.py'],
