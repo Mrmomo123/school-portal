@@ -126,13 +126,21 @@ public class GrievanceDAO {
     public boolean withdraw(int id, int studentId) throws SQLException {
         try (Connection con = DBConnection.getConnection()) {
             con.setAutoCommit(false);
+            String old = null;
+            try (PreparedStatement lock = con.prepareStatement(
+                    "SELECT status FROM grievances WHERE grievance_id = ? AND student_id = ? FOR UPDATE")) {
+                lock.setInt(1, id);
+                lock.setInt(2, studentId);
+                try (ResultSet rs = lock.executeQuery()) { if (rs.next()) old = rs.getString(1); }
+            }
             try (PreparedStatement ps = con.prepareStatement(
                     "UPDATE grievances SET status='WITHDRAWN', updated_at=CURRENT_TIMESTAMP, closed_at=CURRENT_TIMESTAMP " +
                     "WHERE grievance_id=? AND student_id=? AND status IN ('SUBMITTED','UNDER_REVIEW')")) {
                 ps.setInt(1, id);
                 ps.setInt(2, studentId);
                 if (ps.executeUpdate() == 0) { con.rollback(); return false; }
-                insertUpdate(con, id, studentId, "SUBMITTED", "WITHDRAWN", "Withdrawn by the student.");
+                // record the real previous status (SUBMITTED or UNDER_REVIEW) in the timeline
+                insertUpdate(con, id, studentId, old, "WITHDRAWN", "Withdrawn by the student.");
                 con.commit();
                 return true;
             } catch (SQLException e) { con.rollback(); throw e; }

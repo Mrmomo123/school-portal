@@ -75,7 +75,7 @@ const doc = new Document({
     { properties: { page }, children: front.cover() },
     { properties: { page: { ...page, pageNumbers: { start: 1, formatType: NumberFormat.LOWER_ROMAN } } },
       footers: { default: pageNum() },
-      children: [...front.placeholders().slice(1), ...front.acknowledgement(), ...front.abstract(),
+      children: [...(process.env.NO_PLACEHOLDERS ? [] : front.placeholders().slice(1)), ...(process.env.NO_PLACEHOLDERS ? front.acknowledgement().slice(1) : front.acknowledgement()), ...front.abstract(),
                  new Paragraph({ children: [new PageBreak()] }), ...toc, ...lof, ...lot] },
     { properties: { page: { ...page, pageNumbers: { start: 1, formatType: NumberFormat.DECIMAL } } },
       headers: { default: runningHead }, footers: { default: pageNum() }, children: body },

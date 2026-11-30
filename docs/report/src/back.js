@@ -17,6 +17,12 @@ module.exports = () => [
   ], 'num'),
   h2('Standards and online documentation'),
   ...bullets([
+    'Pressman, R. S., & Maxim, B. R., *Software Engineering: A Practitioner\'s Approach*, McGraw-Hill Education.',
+    'Elmasri, R., & Navathe, S. B., *Fundamentals of Database Systems*, Pearson Education.',
+    'Schildt, H., *Java: The Complete Reference*, McGraw-Hill Education.',
+    'Hall, M., & Brown, L., *Core Servlets and JavaServer Pages*, Pearson Education.',
+    'IGNOU study material: BCS-051 Introduction to Software Engineering; MCS-023 Introduction to Database Management Systems; MCS-024 Object Oriented Technologies and Java Programming; BCS-053 Web Programming.',
+    'IGNOU, BCSP-064 Project Guidelines, School of Computer and Information Sciences.',
     'IEEE Std 830-1998, *IEEE Recommended Practice for Software Requirements Specifications*.',
     'Jakarta Servlet 6.0 and Jakarta Server Pages 3.1 specifications - https://jakarta.ee/specifications/',
     'Apache Tomcat 10.1 documentation - https://tomcat.apache.org/tomcat-10.1-doc/',

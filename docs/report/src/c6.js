@@ -90,6 +90,7 @@ module.exports = () => [
     ['D9', '6', 'An invalid mark in a CSV line produced two error messages for one line (code review).', 'Missing-marks check ran after the format check.', 'Check order changed.'],
     ['D10', '7', 'The SMS settings class could not be replaced by a test configuration (unit testing).', 'SmsConfig was declared final.', 'Made extensible; the gateway is now unit-tested against a local fake provider.'],
     ['D11', 'All', 'Bundled EL API jar could conflict with the server\'s own copy (build review).', 'Transitive dependency of the JSTL API.', 'Excluded in pom.xml.'],
+    ['D12', '5', 'When a student withdrew a grievance that was already Under Review, the timeline still showed the old status as Submitted (found while re-checking the report against the code).', 'The previous status was written as a fixed value in GrievanceDAO.withdraw().', 'The current status is now read with SELECT ... FOR UPDATE inside the same transaction and recorded; Module 5 system tests re-run (all pass).'],
   ], [6, 8, 32, 27, 27], { size: 16 }),
   h3('6.7.1 Code improvements made after testing'),
   ...bullets([
