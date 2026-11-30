@@ -53,7 +53,7 @@ module.exports = () => [
   // ------------------------------------------------------------------ 2.2
   h2('2.2 Feasibility Study'),
   h3('2.2.1 Technical feasibility'),
-  p('The system uses free, well-known technologies: Java, Jakarta Servlets/JSP, JDBC, MySQL and Apache Tomcat. No special hardware is needed; an ordinary desktop can be the server. I have studied Java, databases and web programming in BCA. Module 1 (login and dashboards) was built first, which showed that these technologies work well together. So the project is **technically feasible**.'),
+  p('The system uses free, well-known technologies: Java, Jakarta Servlets/JSP, JDBC, MySQL and Apache Tomcat. No special hardware is needed; an ordinary desktop can be the server. I have studied Java, databases and web programming in the BCAOL programme. Module 1 (login and dashboards) was built first, which showed that these technologies work well together. So the project is **technically feasible**.'),
   h3('2.2.2 Operational feasibility'),
   p('Students and teachers already use web browsers and mobile phones. The screens use simple forms, clear menus for each role and plain language. The system does not change how the school works: teachers teach and check work as before and just enter the information once in the portal. Parents do not need to learn anything because they get SMS. So the project is **operationally feasible**.'),
   h3('2.2.3 Economic feasibility'),

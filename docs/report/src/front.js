@@ -16,7 +16,7 @@ function cover() {
     rule,
     ...blank(1),
     c('INDIRA GANDHI NATIONAL OPEN UNIVERSITY', 32, true, 360),
-    c('BACHELOR OF COMPUTER APPLICATIONS (BCA)', 24, false, 120),
+    c('BACHELOR OF COMPUTER APPLICATIONS ONLINE (BCAOL)', 24, false, 120),
     c('BCSP-064 PROJECT REPORT', 26, true, 360),
     new Paragraph({ border: { top: { style: BorderStyle.SINGLE, size: 6, color: '000000', space: 8 },
                               bottom: { style: BorderStyle.SINGLE, size: 6, color: '000000', space: 8 } },
@@ -70,7 +70,7 @@ function acknowledgement() {
   return [
     pb(), c('ACKNOWLEDGEMENT', 28, true, 360),
     p('I want to thank my project guide, **Mr. Aditya Singhania**, for his guidance and helpful suggestions during this project, *"A Web Based Student-Centric School Communication and Academic Support System"*. His experience in Java web development helped me plan the system properly and follow good software engineering practice at each stage.'),
-    p('I am thankful to the **School of Computer and Information Sciences (SOCIS), IGNOU**, for giving me the chance to do this project as part of the BCSP-064 course of the BCA programme. The study material on software engineering, databases and Java programming was the base of this work.'),
+    p('I am thankful to the **School of Computer and Information Sciences (SOCIS), IGNOU**, for giving me the chance to do this project as part of the BCSP-064 course of the BCA Online (BCAOL) programme. The study material on software engineering, databases and Java programming was the base of this work.'),
     p('Finally, I thank my family and friends for their support and patience while I was working on this project.'),
     ...blank(2),
     new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 0 }, children: [new TextRun({ text: 'VIKAS KUMAR RANA', bold: true })] }),
