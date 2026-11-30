@@ -70,11 +70,11 @@ const rels = [
 
 module.exports = () => [
   h2('2.6 Data Models and Analysis Diagrams'),
-  p('The analysis models below describe *what* the system does and *what data* it keeps, independent of the code. They were drawn before each increment was built and updated when the design changed.'),
+  p('The diagrams below show *what* the system does and *what data* it keeps, without going into code. I drew them before building each module and updated them when the design changed.'),
 
   // ---------------- DFD
   h3('2.6.1 Data Flow Diagrams (DFD)'),
-  p('The DFDs use the Yourdon-DeMarco notation, summarised below. As in the synopsis, the system is described at Level 0 (context), Level 1 (major processes) and Level 2 (detail of each process). The synopsis gave a Level-2 DFD only for Academic Notes Management; this report gives one for each of the seven processes.'),
+  p('The DFDs use Yourdon-DeMarco symbols, shown below. Like the synopsis, the system is shown at Level 0 (context), Level 1 (main processes) and Level 2 (details of each process). The synopsis had a Level-2 DFD only for Academic Notes; here I have drawn one for all seven processes.'),
   ...table('DFD notation used', ['Symbol', 'Meaning'], [
     ['Rectangle', 'External entity - a person or system outside the software (Student, Teacher, Administrator, Parent, SMS gateway).'],
     ['Circle', 'Process - transforms incoming data into outgoing data; numbered 1.0, 2.0 ... and 2.1, 2.2 ... at the next level.'],
@@ -82,10 +82,10 @@ module.exports = () => [
     ['Arrow', 'Data flow, labelled with the data that moves.'],
   ], [28, 72]),
   h4('Level 0 - Context diagram'),
-  p('The whole system is shown as a single process interacting with its five external entities.'),
+  p('Here the whole system is one process connected to its five external entities.'),
   ...fig('dfd0.png', 'DFD Level 0 (context diagram)'),
   h4('Level 1 DFD'),
-  p('The system is decomposed into its seven major processes, one for each module, and the eight data stores they use. Dashed flows into D8 show that every process can create in-app notifications.'),
+  p('Here the system is broken into its seven main processes (one per module) and the eight data stores they use. The dashed lines into D8 show that every process can create in-app notifications.'),
   ...fig('dfd1.png', 'DFD Level 1', undefined, 7.6),
   h4('Level 2 DFDs'),
   ...dfd2.flatMap(([f, cap, text]) => [p(text), ...fig(f, cap, 5.8, 6.2)]),
@@ -99,7 +99,7 @@ module.exports = () => [
 
   // ---------------- ER
   h3('2.6.3 Entity Relationship Model'),
-  p(`The data model has ${S.tables.length} entities (tables) connected by ${S.fks.length} foreign-key relationships. The ER diagrams use crow's-foot notation: a double bar means "exactly one", a circle with a bar means "zero or one", and a circle with a crow's foot means "zero or many". Each relationship line is labelled with the foreign-key column. ${nextFig()} is an overview of all entities; ${nextFig(2)} to ${nextFig(4)} show the attributes, with primary keys (PK), foreign keys (FK) and unique keys (UK) marked.`),
+  p(`The database has ${S.tables.length} tables connected by ${S.fks.length} foreign keys. The ER diagrams use crow's-foot notation: a double bar means "exactly one", a circle with a bar means "zero or one", and a circle with a crow's foot means "zero or many". Each line is labelled with its foreign-key column. ${nextFig()} shows all tables together; ${nextFig(2)} to ${nextFig(4)} show their columns, with primary keys (PK), foreign keys (FK) and unique keys (UK) marked.`),
   ...table('Entities of the system', ['Entity', 'Description'], entities, [26, 74]),
   ...fig('er_overview.png', 'ER diagram - overview of all entities and relationships', undefined, 7.5),
   ...fig('er_core.png', 'ER diagram - users, roles, classes, subjects and teaching assignments'),
@@ -109,7 +109,7 @@ module.exports = () => [
 
   // ---------------- Use cases
   h3('2.6.4 Use-Case Diagrams'),
-  p('The use-case diagrams show what each actor can do with the system. The Class Representative is a specialisation of Student (generalisation arrow), so it inherits all student use cases. An <<include>> relationship means the second use case always happens as part of the first; <<extend>> means it happens only under a condition (for example, the parent is notified only when "notify parent" is selected).'),
+  p('The use-case diagrams show what each user can do. The Class Representative is a special kind of Student (generalisation arrow), so a CR can do everything a student can. <<include>> means the second use case always happens with the first; <<extend>> means it happens only sometimes (for example, the parent gets an SMS only when "notify parent" is ticked).'),
   ...fig('usecase_student.png', 'Use-case diagram - Student and Class Representative', undefined, 7.0),
   ...fig('usecase_teacher.png', 'Use-case diagram - Teacher', undefined, 6.5),
   ...fig('usecase_admin.png', 'Use-case diagram - Administrator', undefined, 6.5),
@@ -145,7 +145,7 @@ module.exports = () => [
   p(nextFig() + ' shows the parent notification design of Module 7. The **Strategy pattern** is used: SmsDispatcher depends only on the SmsGateway interface. The implementation (simulated LogSmsGateway or real HttpSmsGateway) is chosen from configuration, without changing any other class.'),
   ...fig('class_sms.png', 'Class diagram of the SMS notification service (Strategy pattern)', undefined, 6.0),
   h3('2.6.6 CRC Model'),
-  p('Class-Responsibility-Collaborator (CRC) cards were used to decide the responsibilities of the main classes before coding.'),
+  p('Before coding, I used CRC (Class-Responsibility-Collaborator) cards to decide what each main class should do.'),
   ...table('CRC cards of the main classes', ['Class', 'Responsibilities', 'Collaborators'], [
     ['User (abstract) / Student / Teacher / Administrator', 'Hold account data; report role and role label.', 'Role, UserDAO'],
     ['AuthFilter', 'Allow only logged-in, active users; enforce URL areas per role; reload user each request.', 'UserDAO, NotificationDAO, User'],
@@ -165,7 +165,7 @@ module.exports = () => [
 
   // ---------------- Sequence
   h3('2.6.7 Sequence Diagrams'),
-  p('Sequence diagrams show the order of messages between objects for the most important scenarios. Solid arrows are calls; dashed arrows are returns; a box on a lifeline pair marks the start of a separate request.'),
+  p('Sequence diagrams show the order of messages between objects in the most important cases. Solid arrows are calls, dashed arrows are returns, and a box across the lifelines marks the start of a new request.'),
   ...fig('seq_login.png', 'Sequence diagram - login and role-based access', undefined, 5.4),
   ...fig('seq_notes.png', 'Sequence diagram - CR uploads notes and teacher approves', undefined, 5.4),
   ...fig('seq_substitution.png', 'Sequence diagram - teacher substitution', undefined, 5.0),
@@ -175,7 +175,7 @@ module.exports = () => [
 
   // ---------------- Activity
   h3('2.6.8 Activity Diagrams'),
-  p('Activity diagrams show workflows across users. Swim lanes separate the work done by each participant; diamonds are decisions.'),
+  p('Activity diagrams show the steps of a process across different users. Each swim lane is one user; diamonds are decisions.'),
   ...fig('activity_notes.png', 'Activity diagram - notes upload and approval', undefined, 7.6),
   ...fig('activity_grievance.png', 'Activity diagram - grievance redressal', undefined, 8.2),
   ...fig('activity_results.png', 'Activity diagram - entering and publishing results', undefined, 7.0),
@@ -183,7 +183,7 @@ module.exports = () => [
 
   // ---------------- State
   h3('2.6.9 State Diagrams'),
-  p('Several entities have a status column whose values change in a controlled way. Their state diagrams define which transitions the code allows; any other transition is rejected by the service layer.'),
+  p('Some tables have a status column that changes step by step. The state diagrams show which changes are allowed; the service layer rejects any other change.'),
   ...fig('state_note.png', 'State diagram - academic note', 5.6),
   ...fig('state_grievance.png', 'State diagram - grievance', 6.2),
   ...fig('state_doubt.png', 'State diagram - doubt', 5.0),

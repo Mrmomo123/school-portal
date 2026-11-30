@@ -4,20 +4,20 @@ const { p, h1, h2, h3, bullets, table, fig } = require('./lib');
 module.exports = () => [
   ...h1('Introduction and Objectives'),
   h2('1.1 Background'),
-  p('Education in a school depends not only on classroom teaching but also on regular and reliable communication between students, teachers and the school administration. In a typical school this communication happens through several separate, mostly manual channels:'),
+  p('Good education in a school needs more than classroom teaching. Students, teachers and the school office also need to share information regularly. In most schools this is done in many separate, mostly manual ways:'),
   ...bullets([
-    'class notes are written on the board and copied by students in their notebooks;',
-    'timetable changes and teacher substitutions are announced verbally in the class or in the morning assembly;',
-    'notices about competitions, club activities, examinations and holidays are pinned on a notice board for a few days;',
-    'doubts are asked in the classroom only, so the same question is answered again and again;',
-    'complaints about academics or infrastructure are given verbally or on paper and are rarely tracked;',
-    'test marks are read out in class, and teachers\' remarks are written in a paper school diary that parents are expected to sign.',
+    'notes are written on the board and students copy them into notebooks;',
+    'timetable changes and substitute teachers are announced in class or in the morning assembly;',
+    'notices about competitions, clubs, exams and holidays are pinned on the notice board for a few days;',
+    'doubts are asked only in class, so the same question gets answered again and again;',
+    'complaints about studies or facilities are made verbally or on paper and are hardly ever followed up;',
+    'test marks are read out in class, and teachers\' remarks are written in a paper diary that parents are supposed to sign.',
   ]),
-  p('Students who are absent because of illness, who join in the middle of a session, or who are transferred from another school depend on their classmates for this information, which is often incomplete. There is no single place where a student can see what was taught, what has changed and what is expected of them.'),
-  p('The project **"A Web Based Student-Centric School Communication and Academic Support System"** addresses this problem. It provides a single, secure web portal that keeps the student at the centre: every notice, note, timetable change, answer, result and remark that concerns a student is available to that student, from any browser, at any time. Teachers and the administrator use the same portal with role-based features to publish and control this information.'),
+  p('A student who was ill, who joined in the middle of the session or who came from another school has to depend on classmates for this information, and it is often incomplete. There is no one place where a student can see what was taught, what has changed and what they have to do.'),
+  p('My project **"A Web Based Student-Centric School Communication and Academic Support System"** solves this problem. It is one secure web portal built around the student: every notice, note, timetable change, answer, result and remark meant for a student can be seen by that student from any browser at any time. Teachers and the administrator use the same portal, with features for their role, to publish and manage this information.'),
 
   h2('1.2 Problem Statement'),
-  p('The existing manual system has the following specific problems, identified in the approved synopsis and studied further during system analysis (Chapter 2):'),
+  p('The problems of the present manual system, listed in the synopsis and studied further during system analysis (Chapter 2), are:'),
   ...table('Problems of the existing system', ['No.', 'Problem', 'Effect on students and school'], [
     ['P1', 'Class notes exist only in individual notebooks.', 'Absent or new students cannot catch up; copies from classmates may be incomplete or wrong.'],
     ['P2', 'Timetable changes and substitutions are announced verbally.', 'Students who are absent or late do not know about a changed period, cancelled class or new room.'],
@@ -30,7 +30,7 @@ module.exports = () => [
   ], [6, 40, 54]),
 
   h2('1.3 Objectives of the Project'),
-  p('The objectives stated in the approved synopsis, and the way the developed system meets each of them, are summarised below.'),
+  p('The objectives from the approved synopsis, and how the system meets each one, are given below.'),
   ...table('Objectives and how the system meets them', ['No.', 'Objective (from the synopsis)', 'How it is met in the developed system'], [
     ['O1', 'Design and develop a centralised web-based system that improves communication between students, teachers and school authorities.', 'A single Java web application with role-specific dashboards, in-app notifications for every important event, and SMS to parents.'],
     ['O2', 'Give students easy and continuous access to class notes and study materials.', 'Module 2: teachers publish notes (text and/or files); students view and download approved notes of their own class, filtered by subject.'],
@@ -46,30 +46,30 @@ module.exports = () => [
   h2('1.4 Scope of the System'),
   h3('1.4.1 In scope'),
   ...bullets([
-    'One school with classes and sections (e.g. 10-A, 10-B, 9-A), departments, subjects and teaching assignments.',
-    'Four user roles: Student, Class Representative (a student with extra rights), Teacher and Administrator.',
-    'All seven modules described in the synopsis, accessible through a web browser on a computer or a mobile phone.',
-    'Parent notification by SMS through any HTTP SMS gateway, with a simulated mode for development and demonstration.',
-    'Secure storage of uploaded files (notes, notice attachments, doubt and grievance photos).',
+    'One school with classes and sections (like 10-A, 10-B, 9-A), departments, subjects and teaching assignments.',
+    'Four kinds of users: Student, Class Representative (a student with some extra rights), Teacher and Administrator.',
+    'All seven modules of the synopsis, used through a web browser on a computer or a mobile phone.',
+    'SMS to parents through any HTTP SMS gateway, with a "simulated" mode for testing and demo.',
+    'Safe storage of uploaded files (notes, notice attachments, photos with doubts and grievances).',
   ]),
   h3('1.4.2 Out of scope (future enhancements)'),
   ...bullets([
-    'A separate login for parents (parents are informed by SMS, as required by the synopsis).',
+    'A separate login for parents (parents get SMS instead, as the synopsis says).',
     'Attendance, fee management, library and transport management.',
-    'Online classes and video conferencing (only links could be added in future).',
-    'A native mobile application (the web interface is responsive and works on mobile browsers).',
+    'Online classes and video calls (links to them could be added later).',
+    'A mobile app (but the website works on mobile browsers).',
   ]),
 
   h2('1.5 Project Category'),
-  p('The project falls under the following categories, as stated in the synopsis:'),
+  p('As written in the synopsis, the project falls in these categories:'),
   ...bullets([
-    '**Web-Based Application** - all users work through a web browser; the application runs on a Java web server (Apache Tomcat).',
-    '**Database-Driven Information System** - all information (users, notes, timetables, notices, doubts, grievances, results, remarks and messages) is stored in a normalised relational database (MySQL) with primary keys, foreign keys and constraints.',
-    '**Object-Oriented Software System** - the system is written in Java using classes, inheritance (User -> Student -> ClassRepresentative), polymorphism, encapsulation, abstraction and interfaces (SmsGateway).',
+    '**Web-Based Application** - everyone uses it through a web browser; it runs on a Java web server (Apache Tomcat).',
+    '**Database-Driven Information System** - all data (users, notes, timetables, notices, doubts, grievances, results, remarks and messages) is kept in a normalised MySQL database with primary keys, foreign keys and constraints.',
+    '**Object-Oriented Software System** - it is written in Java using classes, inheritance (User -> Student -> ClassRepresentative), polymorphism, encapsulation, abstraction and interfaces (SmsGateway).',
   ]),
 
   h2('1.6 Tools, Technologies and Justification'),
-  p('The software listed in the approved proforma (Eclipse, MySQL, JDBC, JSP, Servlets and Java) was used. The exact versions used for development and testing are given below.'),
+  p('I used the software listed in the approved proforma (Eclipse, MySQL, JDBC, JSP, Servlets and Java). The exact versions I used are given below.'),
   ...table('Technology stack', ['Component', 'Technology used', 'Reason for selection'], [
     ['Programming language', 'Java (JDK 17 or later; tested on JDK 21)', 'Strong object-oriented features, security, exception handling and wide use in academics and industry.'],
     ['Web layer', 'Jakarta Servlets 6.0 and JSP 3.1 with JSTL 3.0', 'Clear separation of controller (Servlet) and view (JSP); JSTL avoids Java code in pages and escapes output.'],
@@ -84,5 +84,5 @@ module.exports = () => [
   ], [22, 33, 45]),
 
   h2('1.7 Organisation of the Report'),
-  p('**Chapter 2 (System Analysis)** identifies the need, presents feasibility, project planning (PERT and Gantt charts), the Software Requirement Specification, the software engineering paradigm and the analysis models (DFDs, ER model, UML class, use-case, sequence, activity and state diagrams). **Chapter 3 (System Design)** covers architecture, modularisation, data integrity, database design with the full data dictionary, object-oriented and procedural design, user interface design and test case design. **Chapter 4 (Coding)** gives the SQL for database creation, data generation and access rights, the description of important code segments and the complete source code. **Chapter 5** describes coding standards, efficiency, error handling, parameter passing and validation checks. **Chapter 6** presents the testing strategy, test plan, unit and system test reports and the debugging done. **Chapter 7** explains the security measures. **Chapter 8** shows sample report layouts, followed by future scope, bibliography, appendices and glossary.'),
+  p('**Chapter 2 (System Analysis)** explains why the system is needed, the feasibility study, project planning (PERT and Gantt charts), the SRS, the process model and the analysis diagrams (DFD, ER, UML use-case, class, sequence, activity and state). **Chapter 3 (System Design)** covers the architecture, modules, data integrity, database design with the data dictionary, object-oriented and procedural design, screen design and test case design. **Chapter 4 (Coding)** gives the SQL scripts, explains the important parts of the code and lists the full source code. **Chapter 5** covers coding standards, efficiency, error handling, parameter passing and validation. **Chapter 6** is about testing. **Chapter 7** explains security. **Chapter 8** shows sample reports. After that come future scope, bibliography, appendices and glossary.'),
 ];

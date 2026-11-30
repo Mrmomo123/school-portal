@@ -3,10 +3,10 @@ const { p, h1, h2, h3, bullets, table, code, numbered } = require('./lib');
 
 module.exports = () => [
   ...h1('System Security Measures'),
-  p('The system stores personal and academic data of minors, marks, complaints and parents\' phone numbers, so security was treated as a requirement from the first increment (NFR-1, NFR-2), not as an add-on. This chapter describes the measures actually implemented and how they were verified.'),
+  p('The system keeps personal and academic data of school children, marks, complaints and parents\' phone numbers, so I treated security as a requirement from the first increment (NFR-1, NFR-2), not as something added later. This chapter explains what was actually done and how I checked it.'),
 
   h2('7.1 Threats and Counter-measures'),
-  p('The table maps the OWASP Top 10 (2021) categories of web application risks to the measures in this project.'),
+  p('The table below matches the OWASP Top 10 (2021) web security risks with what this project does about each.'),
   ...table('OWASP Top 10 risks and counter-measures in the system', ['OWASP risk', 'Counter-measures implemented'], [
     ['A01 Broken Access Control', 'AuthFilter checks login and role for every URL; services check ownership / class membership for every record (e.g. a student can only download approved notes of their own class); 403 page for violations.'],
     ['A02 Cryptographic Failures', 'Passwords stored only as salted PBKDF2-HMAC-SHA256 hashes (65,536 iterations); constant-time comparison; no secrets in pages or URLs.'],
@@ -21,31 +21,31 @@ module.exports = () => [
 
   h2('7.2 Authentication and Session Security'),
   ...bullets([
-    '**Password storage**: `PasswordUtil.hash()` uses PBKDF2 with a random 16-byte salt and 65,536 iterations; the stored value is `iterations:salt:hash`. Seed passwords are stored the same way; no plain-text password exists anywhere.',
-    '**Password policy**: at least 8 characters with at least one letter and one digit, checked on creation, reset and change. Changing a password requires the current password.',
-    '**Brute-force protection**: after 5 failed attempts in a browser session, further attempts are refused.',
-    '**Generic login error**: the same message ("Invalid username or password") is shown for an unknown e-mail and for a wrong password, so attackers cannot discover which e-mails exist.',
-    '**Session fixation protection**: the pre-login session is invalidated and a new session is created after a successful login.',
-    '**Session cookies**: HttpOnly (not readable by JavaScript) and cookie-only tracking (no session id in URLs); sessions expire after 30 minutes of inactivity; logout invalidates the session and is a POST request with a CSRF token.',
-    '**Immediate effect of account changes**: AuthFilter reloads the user on every request; if the administrator deactivates an account, the user\'s session is ended at their next click.',
-    '**No caching of private pages**: `Cache-Control: no-store` prevents the browser\'s Back button from showing pages after logout.',
+    '**Password storage**: `PasswordUtil.hash()` uses PBKDF2 with a random 16-byte salt and 65,536 iterations; the saved value is `iterations:salt:hash`. Seed passwords are saved the same way, so there is no plain-text password anywhere.',
+    '**Password rules**: at least 8 characters with at least one letter and one digit, checked when creating, resetting or changing a password. To change your password you must give the current one.',
+    '**Brute-force protection**: after 5 wrong attempts in a browser session, further attempts are refused.',
+    '**Same login error**: the same message ("Invalid username or password") is shown for a wrong e-mail and a wrong password, so an attacker cannot find out which e-mails exist.',
+    '**Session fixation protection**: the session from before login is thrown away and a new one is made after a successful login.',
+    '**Session cookies**: HttpOnly (JavaScript cannot read them) and cookie-only (no session id in URLs); sessions end after 30 minutes of no activity; logout ends the session and is a POST request with a CSRF token.',
+    '**Account changes work at once**: AuthFilter loads the user again on every request, so if the administrator deactivates an account, that user is logged out on their next click.',
+    '**Private pages are not cached**: `Cache-Control: no-store` stops the Back button from showing pages after logout.',
   ]),
 
   h2('7.3 Authorisation (Role-Based Access Control)'),
-  p('Access is checked at two levels. **URL level** (AuthFilter): pages under /admin/ are only for administrators, /teacher/ only for teachers, /student/ only for students (including CRs) and /cr/ only for Class Representatives. **Object level** (services): for shared URLs such as /notes/download, /doubts/view or /results, the service checks the relationship between the user and the record, for example:'),
+  p('Access is checked at two levels. **URL level** (AuthFilter): pages under /admin/ are only for administrators, /teacher/ only for teachers, /student/ only for students (including CRs) and /cr/ only for Class Representatives. **Record level** (services): for shared URLs like /notes/download, /doubts/view or /results, the service checks how the user is related to the record, for example:'),
   ...bullets([
-    'a student may open a note only if it is APPROVED and belongs to their class, or if they uploaded it;',
-    'a teacher may approve a note only for a class-subject they teach or a class they are class teacher of;',
-    'a doubt is visible only to students of that class, teachers who teach in that class and the administrator;',
-    'a grievance is visible only to the student who submitted it and the administrator - never to teachers;',
+    'a student can open a note only if it is APPROVED and is for their class, or if they uploaded it;',
+    'a teacher can approve a note only for a class-subject they teach or a class they are class teacher of;',
+    'a doubt can be seen only by students of that class, teachers who teach that class and the administrator;',
+    'a grievance can be seen only by the student who sent it and the administrator - never by teachers;',
     'a student\'s results page queries only `WHERE r.student_id = <logged-in user>` and only published assessments;',
-    'a timetable period may be changed only by the administrator, the class teacher or the period\'s own teacher.',
+    'a timetable period can be changed only by the administrator, the class teacher or the teacher of that period.',
   ]),
-  p('These checks were verified by system tests that try forbidden actions directly by URL (for example ST-1-08, a student opening an administrator page, and the Module 2 to 7 tests in which a student of another class or a teacher who does not teach the class tries to view, download, reply, approve, publish or delete).'),
+  p('I checked all this with system tests that try forbidden actions directly by URL (for example ST-1-08, where a student opens an administrator page, and the Module 2 to 7 tests where a student of another class, or a teacher who does not teach that class, tries to view, download, reply, approve, publish or delete).'),
 
   h2('7.4 Creation of User Profiles and Access Rights'),
   h3('7.4.1 Creation of user profiles'),
-  p('There is no self-registration: every account is created by the administrator, which ensures that only genuine students and staff can use the system. The steps are:'),
+  p('Users cannot register themselves: every account is created by the administrator, so only real students and staff can use the system. The steps are:'),
   ...numbered([
     'The administrator logs in and opens **Manage Users**, then **+ Student**, **+ Teacher** or **+ Admin**.',
     'For a student: name, e-mail (username), phone, class, roll number, parent name and parent phone are entered, and the **Class Representative** box is ticked if needed. For a teacher: name, e-mail, phone and department.',
@@ -55,7 +55,7 @@ module.exports = () => [
     'When a person leaves, the administrator **deactivates** the account instead of deleting it, so that history (notes, remarks, results) remains correct. A deactivated account can be re-activated.',
   ]),
   h3('7.4.2 Access rights matrix'),
-  p('The table shows what each role may do. "Own" means only the user\'s own records; "class" means only records of the user\'s class; "taught" means only classes or subjects the teacher teaches.'),
+  p('The table shows what each role can do. "Own" means only the user\'s own records; "class" means only records of the user\'s class; "taught" means only classes or subjects the teacher teaches.'),
   ...table('Access rights matrix', ['Function', 'Student', 'CR', 'Teacher', 'Admin'], [
     ['Login, profile, change password, notifications', 'Yes', 'Yes', 'Yes', 'Yes'],
     ['Create / edit / deactivate users; reset passwords', 'No', 'No', 'No', 'Yes'],
@@ -80,18 +80,18 @@ module.exports = () => [
     ['SMS delivery log, retry', 'No', 'No', 'No', 'Yes'],
   ], [36, 16, 16, 16, 16], { size: 17 }),
   h3('7.4.3 Database-level access rights'),
-  p('As described in Section 4.1.3, the application uses the MySQL account `scs_app` with only SELECT, INSERT, UPDATE and DELETE privileges on the project database. Even if an attacker could execute SQL through the application, they could not drop or alter tables, create users or read other databases. A separate read-only account for reporting cannot read password hashes and sees grievances only through a view that hides anonymous identities.'),
+  p('As explained in Section 4.1.3, the application uses the MySQL account `scs_app`, which only has SELECT, INSERT, UPDATE and DELETE rights on the project database. Even if an attacker managed to run SQL through the application, they could not drop or change tables, create users or read other databases. A separate read-only account for reports cannot read password hashes and sees grievances only through a view that hides anonymous names.'),
 
   h2('7.5 Database and Data Security'),
   ...bullets([
-    '**SQL injection prevention**: values are never concatenated into SQL; all of them are bound with PreparedStatement. Search text is additionally escaped for LIKE wildcards.',
+    '**SQL injection prevention**: user values are never joined into SQL text; they are always passed with PreparedStatement. Search text is also escaped for LIKE wildcards.',
     '**Least privilege**: three database accounts with different rights (Section 4.1.3); root is used only for installation.',
-    '**Credentials outside the code**: database password and SMS API key can be supplied as environment variables (DB_PASSWORD, SMS_HTTP_AUTH_VALUE) instead of files.',
-    '**Integrity**: foreign keys, unique keys, CHECK constraints and transactions (Section 3.3) keep the data consistent even if a request fails half-way.',
-    '**Anonymity by design**: anonymous grievances are masked inside the SQL queries, so the identity cannot leak through a page, a notification or a report.',
-    '**Data minimisation**: only data needed for school communication is stored; SMS messages contain only the student\'s name, class, teacher and remark.',
-    '**File storage**: uploaded files are stored outside the web application folder under random UUID names; they are served only through servlets that check permissions, always as downloads (Content-Disposition: attachment, application/octet-stream), so an uploaded HTML or script file can never run in the browser. Paths are normalised and checked against the upload folder (path traversal protection).',
-    '**Backups**: the database can be backed up with `mysqldump -u scs_dba -p school_portal > backup.sql` and the upload folder copied, for example daily.',
+    '**Passwords outside the code**: the database password and SMS API key can be given as environment variables (DB_PASSWORD, SMS_HTTP_AUTH_VALUE) instead of files.',
+    '**Integrity**: foreign keys, unique keys, CHECK constraints and transactions (Section 3.3) keep the data correct even if a request fails half-way.',
+    '**Anonymity**: anonymous grievances are hidden inside the SQL queries themselves, so the name cannot leak through any page, notification or report.',
+    '**Storing only what is needed**: only data needed for school communication is kept; an SMS has only the student\'s name, class, teacher and the remark.',
+    '**File storage**: uploaded files are kept outside the web application folder with random UUID names. They are given out only through servlets that check permission, always as downloads (Content-Disposition: attachment, application/octet-stream), so an uploaded HTML or script file can never run in the browser. File paths are checked to stay inside the upload folder (path traversal protection).',
+    '**Backups**: the database can be backed up with `mysqldump -u scs_dba -p school_portal > backup.sql` and the upload folder copied, for example every day.',
   ]),
 
   h2('7.6 Input and Output Security'),
@@ -108,9 +108,9 @@ module.exports = () => [
 
   h2('7.7 Recommendations for Deployment'),
   ...bullets([
-    'Serve the application over **HTTPS** (Tomcat connector with a certificate, or a reverse proxy) and then also mark the session cookie as Secure.',
+    'Run the application over **HTTPS** (a certificate on Tomcat or a reverse proxy) and then also mark the session cookie as Secure.',
     'Change the sample passwords in `db/access_rights.sql` and the seed accounts before real use.',
-    'Allow access to the MySQL port only from the application server (firewall).',
+    'Allow the MySQL port to be reached only from the application server (firewall).',
     'Keep JDK, Tomcat and MySQL updated with security patches.',
     'Schedule daily backups of the database and the upload folder.',
   ]),

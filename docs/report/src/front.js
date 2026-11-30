@@ -69,10 +69,10 @@ function placeholders() {
 function acknowledgement() {
   return [
     pb(), c('ACKNOWLEDGEMENT', 28, true, 360),
-    p('I express my sincere gratitude to my project guide, **Mr. Aditya Singhania**, for the valuable guidance, encouragement and constructive suggestions throughout the development of this project, *"A Web Based Student-Centric School Communication and Academic Support System"*. The guide\'s experience in Java web application development helped me to plan the system properly and to follow sound software engineering practices at every stage.'),
-    p('I am thankful to the **School of Computer and Information Sciences (SOCIS), Indira Gandhi National Open University**, for giving me the opportunity to carry out this project as part of the BCSP-064 course of the Bachelor of Computer Applications programme. The study material of the programme, especially on software engineering, database management and Java programming, formed the foundation of this work.'),
-    p('I also thank the students and teachers with whom I discussed the day-to-day communication problems of a school. Their experiences helped me to understand the real requirements of the system.'),
-    p('Finally, I thank my family and friends for their constant support and patience during the course of this project.'),
+    p('I want to thank my project guide, **Mr. Aditya Singhania**, for his guidance and helpful suggestions during this project, *"A Web Based Student-Centric School Communication and Academic Support System"*. His experience in Java web development helped me plan the system properly and follow good software engineering practice at each stage.'),
+    p('I am thankful to the **School of Computer and Information Sciences (SOCIS), IGNOU**, for giving me the chance to do this project as part of the BCSP-064 course of the BCA programme. The study material on software engineering, databases and Java programming was the base of this work.'),
+    p('I also thank the students and teachers who told me about the day-to-day communication problems in their school. Their experiences helped me understand what the system really needs to do.'),
+    p('Finally, I thank my family and friends for their support and patience while I was working on this project.'),
     ...blank(2),
     new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 0 }, children: [new TextRun({ text: 'VIKAS KUMAR RANA', bold: true })] }),
     new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 0 }, children: [new TextRun('Enrolment No. 2300736906')] }),
@@ -82,18 +82,18 @@ function acknowledgement() {
 function abstract() {
   return [
     pb(), c('ABSTRACT', 28, true, 360),
-    p('In many schools, class notes, timetable changes, notices, doubts, complaints, test results and teachers\' remarks are still communicated verbally, through notice boards or through a paper diary. Students who are absent, newly admitted or transferred miss this information, and there is no single, reliable place where it is recorded.'),
-    p('This project develops **a web based, student-centric school communication and academic support system** that brings all of this information to one secure portal. It is built in **Java** using **JSP, Servlets and JDBC**, follows the **MVC architecture**, stores data in a **MySQL** relational database and runs on **Apache Tomcat**. The system is divided into seven modules, as proposed in the approved synopsis:'),
+    p('In many schools, class notes, timetable changes, notices, doubts, complaints, test results and teachers\' remarks are still shared by word of mouth, on the notice board or in a paper diary. Students who are absent, new or transferred miss this information, and there is no single place where it is all recorded.'),
+    p('This project is **a web based, student-centric school communication and academic support system** that puts all this information in one secure portal. It is made in **Java** with **JSP, Servlets and JDBC**, follows the **MVC architecture**, keeps its data in a **MySQL** database and runs on **Apache Tomcat**. As in the approved synopsis, it has seven modules:'),
     ...require('./lib').bullets([
-      '**User Authentication and Role Management** - secure login with hashed passwords and four roles: Student, Class Representative (CR), Teacher and Administrator.',
-      '**Academic Notes Management** - teachers publish notes; CR uploads wait for teacher approval before students can see them.',
-      '**Timetable and Notice Management** - weekly timetables with one-day substitutions, cancellations and room changes, plus school-wide and class notices.',
-      '**Doubt Discussion** - class-wise doubts with replies from teachers and classmates, accepted answers and a "me too" count.',
-      '**Grievance Redressal** - grievances with optional anonymity, routing to authorities, a visible status timeline and reports.',
-      '**Result Viewing (Read-Only)** - teachers enter or upload marks; students see only their own published results with automatic grades.',
-      '**Remarks and Notification** - a digital school diary; parents are informed by SMS through a background notification service, without needing a login.',
+      '**User Authentication and Role Management** - login with hashed passwords and four roles: Student, Class Representative (CR), Teacher and Administrator.',
+      '**Academic Notes Management** - teachers upload notes; notes uploaded by a CR are shown to students only after a teacher approves them.',
+      '**Timetable and Notice Management** - weekly timetable with one-day changes (substitute teacher, cancelled period, room change), and notices for the whole school or one class.',
+      '**Doubt Discussion** - students ask doubts in their class; teachers and classmates reply; the best answer can be accepted; others can click "me too".',
+      '**Grievance Redressal** - students can complain (even without showing their name); the administrator forwards and resolves it, and the student can see every step.',
+      '**Result Viewing (Read-Only)** - teachers enter or upload marks; students can only see their own published results, with grades worked out automatically.',
+      '**Remarks and Notification** - an online school diary; parents get an SMS sent in the background, and they do not need to log in.',
     ]),
-    p('The system was developed with the **incremental model**, one module per increment, each followed by unit, system and regression testing. Security was designed in from the start: PBKDF2 password hashing, role-based access control on every request, CSRF protection, output escaping, prepared statements, safe file uploads and a least-privilege database account. The finished system has 21 tables, 78 Java classes and 42 JSP pages and fragments. It passed **56 automated unit tests** and **332 automated system test checks** covering all seven modules.'),
+    p('I built the system using the **incremental model**: one module at a time, and each module was tested (unit, system and regression tests) before starting the next. Security was planned from the beginning: PBKDF2 password hashing, role checks on every request, CSRF protection, output escaping, prepared statements, safe file uploads and a database account with limited rights. The finished system has 21 tables, 78 Java classes and 42 JSP pages and fragments. It passed **56 automated unit tests** and **332 automated system test checks** for all seven modules.'),
   ];
 }
 

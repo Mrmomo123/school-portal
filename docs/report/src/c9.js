@@ -3,7 +3,7 @@ const { p, h1, h2, bullets, table } = require('./lib');
 
 module.exports = () => [
   ...h1('Future Scope and Further Enhancement'),
-  p('The system meets all the requirements of the approved synopsis. Its layered, modular design allows the following enhancements to be added without changing the existing modules.'),
+  p('The system meets all the requirements of the approved synopsis. Because it is built in layers and modules, the following features can be added later without changing the existing modules.'),
   ...table('Possible enhancements', ['Enhancement', 'Description', 'Effort / impact on design'], [
     ['Mobile application / PWA', 'Installable app for students and teachers with push notifications (the web pages are already responsive).', 'New front end using the same services; add JSON endpoints.'],
     ['E-mail and WhatsApp notifications', 'Additional parent notification channels (synopsis future scope).', 'New implementations of the SmsGateway interface; no change to remarks.'],
@@ -19,11 +19,11 @@ module.exports = () => [
   ], [24, 44, 32], { size: 18 }),
 
   h2('9.1 Conclusion'),
-  p('The project **"A Web Based Student-Centric School Communication and Academic Support System"** was successfully designed, implemented and tested as proposed in the approved synopsis. All seven modules work together in a single secure web application built with Java, JSP, Servlets, JDBC and MySQL:'),
+  p('The project **"A Web Based Student-Centric School Communication and Academic Support System"** has been designed, built and tested as planned in the approved synopsis. All seven modules work together in one secure web application made with Java, JSP, Servlets, JDBC and MySQL:'),
   ...bullets([
-    'students can catch up on notes, see the current timetable with changes, read relevant notices, ask and answer doubts, raise grievances safely, view their results and read teacher remarks from anywhere;',
-    'teachers can publish and approve notes, inform a class about changes, answer a doubt once for everyone, enter and publish marks, and record remarks that reach parents by SMS;',
-    'the administrator controls users, roles and teaching assignments, handles grievances transparently and monitors the system.',
+    'students can catch up on missed notes, see the timetable with today\'s changes, read notices meant for them, ask and answer doubts, complain safely, see their results and read teachers\' remarks from anywhere;',
+    'teachers can upload and approve notes, tell a class about changes, answer a doubt once for everyone, enter and publish marks, and write remarks that reach parents by SMS;',
+    'the administrator manages users, roles and teaching assignments, handles grievances openly and keeps an eye on the system.',
   ]),
-  p('The incremental model allowed each module to be completed and tested before the next was started; 56 unit tests and 332 system checks pass. Security and privacy were built in from the start through hashing, role-based access control, CSRF protection, output escaping, prepared statements, safe file handling, anonymity and least-privilege database access. The project gave practical experience of the complete software development life cycle, from requirement analysis to testing and documentation, and of applying software engineering concepts to a real-world problem.'),
+  p('The incremental model let me finish and test each module before starting the next; 56 unit tests and 332 system checks pass. Security and privacy were part of the design from the start: hashing, role-based access, CSRF protection, output escaping, prepared statements, safe file handling, anonymity and a limited database account. This project gave me hands-on experience of the full software development life cycle, from requirement analysis to testing and documentation, and of using software engineering ideas on a real problem.'),
 ];

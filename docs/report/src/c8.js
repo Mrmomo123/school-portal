@@ -10,7 +10,7 @@ const report = (title, purpose, users, fields, file, cap, w = 5.8, mh = 7.6) => 
 
 module.exports = () => [
   ...h1('Reports'),
-  p('The system produces its reports on screen, so they are always up to date and can be printed from the browser (Ctrl + P) or saved as PDF. The sample layouts below were produced from the sample data.'),
+  p('The reports are shown on screen, so they are always up to date. They can be printed from the browser (Ctrl + P) or saved as PDF. The sample layouts below were made from the sample data.'),
   ...report('8.1 Student Result Report', 'Shows a student\'s own published results, subject-wise, with overall performance.', 'Student (read-only)', [
     ['Header', 'Student name, class, roll number, "Read-only" badge'],
     ['Summary tiles', 'Overall percentage of all published tests, overall grade, percentage, grade and progress bar per subject'],

@@ -53,7 +53,7 @@ module.exports = () => [
     ['Student', 'kabir@school.edu', 'Student@123', 'Class 10-B, roll 1'],
     ['Student + CR', 'meera@school.edu', 'Student@123', 'Class 9-A, roll 1'],
   ], [16, 26, 16, 42], { size: 19 }),
-  p('These passwords are for demonstration only and must be changed before real use.'),
+  p('These passwords are only for the demo and must be changed before real use.'),
   h2('Appendix C: Request (URL) Map'),
   ...table('URL map of the application', ['URL pattern', 'Method', 'Role(s)', 'Purpose'], [
     ['/login, /logout', 'GET, POST', 'All', 'Login form / authenticate / end session'],
@@ -78,7 +78,7 @@ module.exports = () => [
     ['/remarks/sms, /remarks/sms/retry, /remarks/sms/retry-failed', 'GET, POST', 'Admin', 'SMS delivery log'],
   ], [42, 12, 22, 24], { size: 16 }),
   h2('Appendix D: Parent SMS Configuration'),
-  p('The SMS channel is configured in `src/main/resources/sms.properties`; every value can also be given as an environment variable (for example `SMS_PROVIDER`, `SMS_HTTP_AUTH_VALUE`).'),
+  p('The SMS settings are in `src/main/resources/sms.properties`; each value can also be given as an environment variable (for example `SMS_PROVIDER`, `SMS_HTTP_AUTH_VALUE`).'),
   ...table('SMS configuration settings', ['Setting', 'Meaning'], [
     ['sms.provider=log', 'Default. Simulated: no SMS is sent; messages are written to the server log and the delivery log, marked "simulated".'],
     ['sms.provider=http', 'Real SMS through an HTTP gateway (e.g. MSG91, Fast2SMS, Twilio, Textlocal).'],

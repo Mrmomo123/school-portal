@@ -3,7 +3,7 @@ const { p, h1, h2, h3, bullets, table, code } = require('./lib');
 
 module.exports = () => [
   ...h1('Standardization of the Coding'),
-  p('A common set of coding standards was followed in all seven increments, so that the code of every module looks and behaves the same way. This makes the project easier to read, test, maintain and extend.'),
+  p('I followed the same coding standards in all seven modules, so the code of every module looks and works the same way. This makes it easier to read, test, change and extend.'),
   h2('5.1 Coding Standards and Naming Conventions'),
   ...table('Naming conventions', ['Element', 'Convention', 'Examples'], [
     ['Packages', 'Lower case, by layer', 'com.scs.controller, com.scs.dao, com.scs.service'],
@@ -19,15 +19,15 @@ module.exports = () => [
   ], [24, 34, 42], { size: 19 }),
   h3('5.1.1 Formatting and structure'),
   ...bullets([
-    'One public class per file; four-space indentation; opening braces on the same line; lines kept short enough to read without scrolling.',
+    'One public class per file; 4-space indentation; opening brace on the same line; lines short enough to read without scrolling.',
     'Each class starts with a Javadoc comment saying what it is for and which module it belongs to (for example `/** MODULE 2 - data access for academic notes. */`).',
-    'Every servlet lists the URLs and HTTP methods it handles in its class comment, so the request map can be read from the code.',
-    'Fields are private; dependencies (DAOs, services) are private final fields created once per servlet.',
-    'SQL keywords are written in upper case, columns are always listed explicitly in INSERT statements, and SQL text is kept as constants inside DAOs only.',
-    'JSP pages contain no Java code (no scriptlets); only JSTL tags and EL expressions are used.',
+    'Every servlet lists its URLs and HTTP methods in its class comment, so you can see all requests by reading the code.',
+    'Fields are private; DAOs and services are private final fields created once per servlet.',
+    'SQL keywords are in capitals, INSERT statements always list the columns, and SQL text is kept as constants only inside DAOs.',
+    'JSP pages have no Java code (no scriptlets); only JSTL tags and EL expressions.',
   ]),
   h3('5.1.2 Commenting standard'),
-  p('Comments explain *why* something is done, not what each statement does. The example below shows the standard header of a service class and a comment on a non-obvious rule:'),
+  p('Comments explain *why* something is done, not what each line does. Below is the standard header of a service class and a comment on a rule that is not obvious:'),
   ...code(`/**
  * MODULE 3 - Timetable rules.
  *  - Weekly timetable is stored class-wise and subject-wise; the teacher of a period is the
@@ -53,7 +53,7 @@ public class TimetableService {
     ['Light pages', 'One small CSS file, no JavaScript frameworks; pages render quickly on slow phones.'],
     ['Deliberately slow password hashing', 'PBKDF2 with 65,536 iterations costs about 30-40 ms per login on the test machine: negligible for users, but very expensive for an attacker guessing passwords.'],
   ], [26, 74], { size: 19 }),
-  p('Measured response times of the main pages are given in Section 6.6. A further improvement for larger schools would be a JDBC connection pool (a Tomcat JNDI DataSource) instead of opening a connection per operation; the DBConnection class is the only place that would need to change.'),
+  p('Response times of the main pages are in Section 6.6. For a bigger school, the next improvement would be a JDBC connection pool (a Tomcat JNDI DataSource) instead of opening a new connection each time; only the DBConnection class would need to change.'),
 
   h2('5.3 Error Handling'),
   ...table('Error handling strategy', ['Type of error', 'How it is handled', 'What the user sees'], [
@@ -68,7 +68,7 @@ public class TimetableService {
     ['SMS gateway failure', 'Result recorded; retried after 1 and 5 minutes; FAILED after 3 attempts; dispatcher catches all exceptions', 'Status shown to student / teacher / admin; admin can retry'],
     ['Server restart during sending', 'Messages left in SENDING are reset to PENDING when the application starts', 'Nothing - the SMS is sent after the restart'],
   ], [22, 46, 32], { size: 18 }),
-  p('The common database error handler in BaseServlet logs the real cause and hides it from the user:'),
+  p('The common database error handler in BaseServlet writes the real cause to the log and shows a simple message to the user:'),
   ...code(`protected ServletException dbError(Exception e) {
     log("Database error", e);                        // full stack trace in the server log
     return new ServletException("A database error occurred. Please try again later.", e);
@@ -86,10 +86,10 @@ public class TimetableService {
     ['Across requests', 'Session attributes: logged-in user, CSRF token, one-time flash message', 'session.getAttribute("user")'],
     ['Configuration -> code', 'Properties files, overridable by environment variables', 'SMS_PROVIDER=http, DB_PASSWORD=...'],
   ], [20, 42, 38], { size: 18 }),
-  p('Servlets never pass raw request objects to DAOs, and DAOs never receive SQL fragments built from user input. The only dynamic SQL is the choice of fixed filter clauses (for example adding `AND n.status = ?` when a status filter is chosen); the values themselves are always bound as parameters.'),
+  p('Servlets never pass the request object to DAOs, and DAOs never get SQL built from user input. The only dynamic SQL is adding fixed filter parts (for example `AND n.status = ?` when a status filter is chosen); the values are always passed as parameters.'),
 
   h2('5.5 Validation Checks'),
-  p('Validation is done twice: in the browser (HTML5 required, maxlength, type="email", type="date", type="time", accept for files) for quick feedback, and **always again on the server**, because browser checks can be bypassed. The server-side checks are listed below.'),
+  p('Input is checked twice: in the browser (HTML5 required, maxlength, type="email", type="date", type="time", accept for files) for quick feedback, and **always again on the server**, because browser checks can be skipped. The server checks are listed below.'),
   ...table('Server-side validation checks', ['Data / action', 'Validation rule', 'Error message shown'], [
     ['Login', 'Both fields required; max 5 failures per session', 'Please enter both username and password / Too many failed attempts'],
     ['User e-mail', 'Valid e-mail pattern; unique (excluding the user being edited)', 'Another user already uses this email address.'],

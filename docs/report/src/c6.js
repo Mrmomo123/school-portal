@@ -12,7 +12,7 @@ function unitId(name) { const m = name.match(/^(UT-[A-Z]{2}-\d\d)/); return m ? 
 
 module.exports = () => [
   ...h1('Testing'),
-  p('Testing was carried out throughout the project, not only at the end. Every increment was tested by itself and then the complete set of earlier tests was run again (regression testing). All tests are automated, so they can be repeated at any time, for example before the viva-voce demonstration.'),
+  p('I tested the project all the way through, not just at the end. Each increment was tested on its own, and then all the earlier tests were run again (regression testing). All tests are automatic, so they can be run again any time, for example just before the viva demo.'),
 
   h2('6.1 Testing Techniques Used'),
   ...table('Testing techniques and how they were applied', ['Technique', 'How it was applied in this project'], [
@@ -30,7 +30,7 @@ module.exports = () => [
   ], [26, 74], { size: 19 }),
 
   h2('6.2 Testing Strategy'),
-  p('A **bottom-up** strategy was used inside each increment: utility and model classes were unit-tested first, then services and DAOs together with the database through the servlets, and finally the complete module through the web interface. Because development was incremental, **regression testing** after every increment ensured that new modules did not break older ones; for example, Module 3 added links to the dashboards built in Module 1, and the Module 1 tests were run again to confirm them.'),
+  p('I used a **bottom-up** approach in each increment: first unit tests for the utility and model classes, then services and DAOs with the database through the servlets, and finally the whole module through the web interface. Because the work was incremental, **regression testing** after every increment made sure new modules did not break old ones. For example, Module 3 added links to the dashboards made in Module 1, so I ran the Module 1 tests again to check them.'),
   ...table('Test environment', ['Item', 'Version / detail'], [
     ['Java', 'OpenJDK 21'],
     ['Web server', 'Apache Tomcat 10.1.34'],
@@ -50,10 +50,10 @@ module.exports = () => [
     ['Security', 'NFR-1 and NFR-2 are met', 'Developer / scripts + manual DB checks', 'System tests pass', 'No unauthorised access possible in tests'],
     ['Acceptance', 'System is ready for use and evaluation', 'Project guide / demonstration', 'All above passed', 'Guide\'s approval'],
   ], [12, 26, 20, 20, 22], { size: 18 }),
-  p('**Test data**: the seed data (Section 4.1.2) was used for all tests: 1 administrator, 3 teachers (each a class teacher), 5 students in 3 classes, 2 of them CRs, a full timetable, and sample notes, notices, doubts, grievances, results and remarks. Tests create their own extra data (uploads, remarks, CSV files) and check the database directly with SQL where needed.'),
+  p('**Test data**: all tests used the seed data (Section 4.1.2): 1 administrator, 3 teachers (each a class teacher), 5 students in 3 classes (2 are CRs), a full timetable, and sample notes, notices, doubts, grievances, results and remarks. Tests add their own extra data (uploads, remarks, CSV files) and check the database directly with SQL where needed.'),
 
   h2('6.4 Unit Test Report'),
-  p(`The unit tests were executed with \`mvn test\`. Result: **${units.length} tests run, ${units.filter(u => u.status === 'Pass').length} passed, ${units.filter(u => u.status !== 'Pass').length} failed, 0 skipped**. The parameterised grade-boundary test (UT-GR-01) runs once for each of its 16 boundary values.`),
+  p(`I ran the unit tests with \`mvn test\`. Result: **${units.length} tests run, ${units.filter(u => u.status === 'Pass').length} passed, ${units.filter(u => u.status !== 'Pass').length} failed, 0 skipped**. The grade-boundary test (UT-GR-01) runs once for each of its 16 boundary values.`),
   ...table('Unit test report', ['Test ID', 'Test class', 'Test case', 'Result'],
     (() => { const seen = {}; return units.map(u => { const id = unitId(u.name); seen[id] = (seen[id] || 0) + 1;
       const dup = units.filter(x => unitId(x.name) === id).length > 1;
@@ -61,7 +61,7 @@ module.exports = () => [
     [13, 21, 56, 10], { size: 17 }),
 
   h2('6.5 System Test Report'),
-  p(`The system tests were run against the deployed application with a real database. Result: **${sysTotal} checks executed, ${sysPass} passed, ${sysTotal - sysPass} failed**. The summary is followed by the detailed report for each module.`),
+  p(`The system tests were run on the deployed application with a real database. Result: **${sysTotal} checks run, ${sysPass} passed, ${sysTotal - sysPass} failed**. The summary is followed by a detailed report for each module.`),
   ...table('System test summary', ['Module / suite', 'Checks', 'Passed', 'Failed'],
     [...sys.map(m => [m.title.replace(/^MODULE /, 'Module '), String(m.tests.length), String(m.tests.filter(t => t[1] === 'Pass').length), String(m.tests.filter(t => t[1] !== 'Pass').length)]),
      ['**Total**', `**${sysTotal}**`, `**${sysPass}**`, `**${sysTotal - sysPass}**`]], [58, 14, 14, 14], { size: 19 }),
@@ -72,12 +72,12 @@ module.exports = () => [
   }),
 
   h2('6.6 Performance Observation'),
-  p('Response times of the main pages were measured on the test machine with the sample data (server and client on the same machine, 30 requests per page, first 5 discarded as warm-up). They are far below the 2-second requirement (NFR-3). Pages that show more information, such as dashboards, run more queries and take slightly longer.'),
+  p('I measured the response times of the main pages on my test machine with the sample data (server and browser on the same machine, 30 requests per page, first 5 ignored as warm-up). All are far below the 2-second requirement (NFR-3). Pages that show more information, like dashboards, run more queries and take a little longer.'),
   ...table('Measured page response times', ['Page', 'URL', 'Average (ms)', '95th percentile (ms)', 'Maximum (ms)'],
     perf.map(r => [r[0], r[1], String(r[2]), String(r[3]), String(r[4])]), [26, 30, 14, 16, 14], { size: 18 }),
 
   h2('6.7 Debugging and Code Improvement'),
-  p('The defects below were found by the tests and fixed during development. Each fix was confirmed by re-running the failing test and the full regression suite. They are listed because they show how testing improved the code.'),
+  p('The tests found the bugs below, and I fixed them during development. After each fix I ran the failing test and the full regression suite again. I have listed them because they show how testing improved the code.'),
   ...table('Defects found and fixed', ['No.', 'Module', 'Symptom (how it was found)', 'Cause', 'Fix'], [
     ['D1', '2', 'Admin "Academic Notes" page gave an error when no status filter was chosen (system test).', 'Set.of(...).contains(null) throws NullPointerException in Java.', 'Null check before contains(); same pattern searched and fixed in other classes.'],
     ['D2', '1', 'Dates appeared as "2026-11-27 22:53:55.0" and 5.5 hours off (screenshot review).', 'JSTL fmt falls back to toString() when the browser sends no locale; a wrong serverTimezone in the JDBC URL.', 'Locale en_IN and time zone Asia/Kolkata set in web.xml; serverTimezone removed.'],
@@ -93,10 +93,10 @@ module.exports = () => [
   ], [6, 8, 32, 27, 27], { size: 16 }),
   h3('6.7.1 Code improvements made after testing'),
   ...bullets([
-    'The logged-in user is reloaded on every request, so deactivation and CR changes made by the administrator take effect immediately (found while testing account deactivation).',
-    'Conditional updates (`WHERE status = \'PENDING\'`) were introduced for note reviews and SMS claiming to prevent double processing.',
-    'All multi-table writes were moved into transactions with rollback.',
+    'The logged-in user is loaded again on every request, so when the administrator deactivates someone or makes them a CR, it works immediately (found while testing deactivation).',
+    'Conditional updates (`WHERE status = \'PENDING\'`) were added for note reviews and SMS sending to stop double processing.',
+    'All saves that touch more than one table were put inside transactions with rollback.',
     'Files are deleted if their database row cannot be saved, and when the row is deleted.',
-    'The application was switched from the root account to the least-privilege account scs_app, and the full regression suite was re-run to prove nothing needs more privilege.',
+    'The application was moved from the root account to the limited account scs_app, and I ran the full regression suite again to show that nothing needs more rights.',
   ]),
 ];

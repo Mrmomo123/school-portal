@@ -6,12 +6,12 @@ const FR = (id, text, pr = 'High') => [id, text, pr];
 
 module.exports = () => [
   ...h1('System Analysis'),
-  p('System analysis was carried out to understand how communication currently happens in a school, to find out what each type of user really needs, and to convert these needs into a precise requirement specification and analysis models. This chapter records that work.'),
+  p('In system analysis I studied how information is shared in a school today, found out what each type of user needs, and turned these needs into a clear requirement specification and analysis diagrams. This chapter describes that work.'),
 
   // ------------------------------------------------------------------ 2.1
   h2('2.1 Identification of Need'),
   h3('2.1.1 Study of the existing system'),
-  p('The existing (manual) working of a school was studied function by function. The table below records how each kind of information currently flows and what goes wrong.'),
+  p('I studied how a school works today, one function at a time. The table below shows how each type of information moves now and what goes wrong.'),
   ...table('Study of the existing manual system', ['Function', 'How it is done today', 'Observed weakness'], [
     ['Class notes', 'Teacher writes on the board; students copy. Absent students borrow a classmate\'s notebook.', 'Depends on physical presence; copies are incomplete; no record of what was taught.'],
     ['Timetable', 'Printed weekly timetable on the classroom wall. Substitutions announced verbally on the same day.', 'Changes reach only those present; no history of changes.'],
@@ -23,10 +23,10 @@ module.exports = () => [
   ], [16, 42, 42]),
   h3('2.1.2 Fact-finding techniques used'),
   ...bullets([
-    '**Study of the approved synopsis and school practice** - the problems listed in the synopsis were taken as the starting point.',
-    '**Observation** of how notices, timetables, diaries and result sheets are handled in a school.',
-    '**Discussion with users** - students (including class representatives) and teachers were asked how they currently receive and share information and what they would like to change.',
-    '**Document review** - sample timetables, notices, school diaries and mark sheets were examined to identify the data items to be stored (for example, roll number, section, period timings, CBSE-style grades).',
+    '**Synopsis and school practice** - I started from the problems listed in the synopsis.',
+    '**Observation** of how a school handles notices, timetables, diaries and result sheets.',
+    '**Talking to users** - I asked students (including CRs) and teachers how they get and share information now, and what they would like to change.',
+    '**Looking at documents** - I checked sample timetables, notices, school diaries and mark sheets to decide what data to store (for example roll number, section, period timings and CBSE-style grades).',
   ]),
   h3('2.1.3 Stakeholders and their needs'),
   ...table('Stakeholders and their needs', ['Stakeholder', 'Main needs from the system'], [
@@ -37,7 +37,7 @@ module.exports = () => [
     ['Parent', 'Be informed of important remarks about their child without having to learn or log in to a new system.'],
   ], [22, 78]),
   h3('2.1.4 Need and proposed solution'),
-  p('The study confirmed the need for **one centralised, role-based web system** in which every piece of school communication is recorded once, shown to exactly the right people and kept for later reference. The mapping of each identified problem (Table 1.1, Chapter 1) to the proposed solution is shown below.'),
+  p('The study showed that the school needs **one central web system with roles**, where each piece of information is entered once, shown only to the right people and kept for later. The table below shows how each problem from Table 1.1 (Chapter 1) is solved.'),
   ...table('Problems mapped to the proposed solution', ['Problem', 'Proposed solution', 'Module'], [
     ['P1 Notes in notebooks only', 'Notes uploaded by teachers (published) or CRs (after approval), downloadable by the class.', '2'],
     ['P2 Verbal timetable changes', 'Weekly timetable plus dated substitution / cancellation / room-change records, with notification.', '3'],
@@ -52,9 +52,9 @@ module.exports = () => [
   // ------------------------------------------------------------------ 2.2
   h2('2.2 Feasibility Study'),
   h3('2.2.1 Technical feasibility'),
-  p('The system uses mature, free and well-documented technologies: Java, Jakarta Servlets/JSP, JDBC, MySQL and Apache Tomcat. No special hardware is needed; the server runs on an ordinary desktop computer. The developer has studied Java, databases and web programming in the BCA programme. A prototype of Module 1 (login and role-based dashboards) was built first to confirm that the chosen stack works end to end. The project is therefore **technically feasible**.'),
+  p('The system uses free, well-known technologies: Java, Jakarta Servlets/JSP, JDBC, MySQL and Apache Tomcat. No special hardware is needed; an ordinary desktop can be the server. I have studied Java, databases and web programming in BCA. I first made a small prototype of Module 1 (login and dashboards) to check that everything works together. So the project is **technically feasible**.'),
   h3('2.2.2 Operational feasibility'),
-  p('Students and teachers already use web browsers and mobile phones. The interface uses simple forms, clear menus for each role and plain language. The system supports, rather than replaces, existing school practice: teachers still teach and evaluate as before; they only record the information once in the portal. Parents need nothing new because they receive SMS. The project is **operationally feasible**.'),
+  p('Students and teachers already use web browsers and mobile phones. The screens use simple forms, clear menus for each role and plain language. The system does not change how the school works: teachers teach and check work as before and just enter the information once in the portal. Parents do not need to learn anything because they get SMS. So the project is **operationally feasible**.'),
   h3('2.2.3 Economic feasibility'),
   ...table('Cost estimate', ['Item', 'Requirement', 'Cost'], [
     ['Software', 'JDK, Tomcat, MySQL, Eclipse, Maven, JUnit - all open source', 'Nil (no licence fees)'],
@@ -64,16 +64,16 @@ module.exports = () => [
     ['SMS to parents', 'Optional HTTP SMS gateway; the system works in simulated mode without it', 'Per message, as per provider plan (only if enabled)'],
     ['Development effort', 'One student developer, about 19 weeks (Section 2.3)', 'Academic project'],
   ], [24, 50, 26]),
-  p('The benefits - fewer missed notices and classes, faster doubt resolution, transparent grievance handling and informed parents - far outweigh the very small cost. The project is **economically feasible**.'),
+  p('The benefits (fewer missed notices and classes, quicker answers to doubts, clear handling of complaints and better-informed parents) are much bigger than the very small cost. So the project is **economically feasible**.'),
   h3('2.2.4 Schedule feasibility'),
-  p(`The work was divided into ${plan.rows.length} activities with a total duration of ${plan.total} working days (Monday to Saturday), from ${plan.start} to ${plan.end}. Building the system module by module (incremental model) allows each increment to be finished and tested within its own time box, so the project can be completed within the academic schedule.`),
+  p(`I divided the work into ${plan.rows.length} activities taking ${plan.total} working days in total (Monday to Saturday), from ${plan.start} to ${plan.end}. Building one module at a time (incremental model) let me finish and test each part in its own time, so the project could be completed within the academic schedule.`),
   h3('2.2.5 Legal and ethical feasibility'),
-  p('Only open-source software with permissive licences is used. The system stores personal data of minors (names, roll numbers, marks, parent phone numbers). It therefore collects only the data needed for school communication, protects it with access control and password hashing, and supports anonymous grievances. This is in line with the principles of the Digital Personal Data Protection Act, 2023.'),
+  p('Only open-source software is used. The system keeps personal data of school students (names, roll numbers, marks, parents\' phone numbers). So it stores only the data needed for school communication, protects it with access control and password hashing, and allows anonymous grievances. This follows the ideas of the Digital Personal Data Protection Act, 2023.'),
 
   // ------------------------------------------------------------------ 2.3
   h2('2.3 Project Planning and Project Scheduling'),
   h3('2.3.1 Work breakdown structure'),
-  p('The project was broken down into the activities below. Durations are in working days (six working days per week). Activities G to M are the seven increments of the incremental model.'),
+  p('The project was split into the activities below. Durations are in working days (six days a week). Activities G to M are the seven modules (increments).'),
   ...table('Activities, durations and dependencies', ['ID', 'Activity', 'Duration (days)', 'Predecessor(s)', 'Start', 'Finish'],
     plan.rows.map(r => [r.id, r.name, String(r.dur), r.pre, r.start, r.end]), [6, 44, 11, 12, 14, 14], { size: 19 }),
   h3('2.3.2 PERT chart and critical path'),
@@ -82,7 +82,7 @@ module.exports = () => [
   ...table('Forward and backward pass calculation', ['Activity', 'Duration', 'ES', 'EF', 'LS', 'LF', 'Slack', 'Critical?'],
     plan.rows.map(r => [r.id, String(r.dur), String(r.es), String(r.ef), String(r.ls), String(r.lf), String(r.slack), r.critical ? 'Yes' : 'No']),
     [12, 12, 11, 11, 11, 11, 12, 20], { size: 19, shade: r => r[7] === 'Yes' ? 'FDECEC' : null }),
-  p(`**Critical path:** ${plan.critical.join(' -> ')}, with a total project duration of **${plan.total} working days**. Activity E (database design and creation, 1 day of slack) and activity N (integration and system testing, 4 days of slack) can be delayed slightly without delaying the project. Any delay in a module increment delays the whole project, which is why each increment was kept small and tested before moving on.`),
+  p(`**Critical path:** ${plan.critical.join(' -> ')}, total **${plan.total} working days**. Activity E (database design, 1 day slack) and activity N (integration and system testing, 4 days slack) could be a little late without delaying the project. A delay in any module delays the whole project, so I kept each module small and tested it before moving on.`),
   h3('2.3.3 Gantt chart'),
   p('The Gantt chart in ' + nextFig() + ' shows the same schedule on a calendar. Activities are bars along the time axis; critical activities are shown in red.'),
   ...fig('gantt.png', 'Gantt chart of the project schedule'),
@@ -108,12 +108,12 @@ module.exports = () => [
 
   // ------------------------------------------------------------------ 2.4 SRS
   h2('2.4 Software Requirement Specification (SRS)'),
-  p('The SRS follows the structure recommended by IEEE Std 830: introduction, overall description and specific requirements.'),
+  p('The SRS follows the IEEE Std 830 format: introduction, overall description and specific requirements.'),
   h3('2.4.1 Introduction'),
   h4('Purpose'),
-  p('This SRS describes the functional and non-functional requirements of the Student-Centric School Communication and Academic Support System. It is the basis for design, implementation and testing, and for acceptance by the project guide.'),
+  p('This SRS lists what the system must do (functional requirements) and how well it must do it (non-functional requirements). Design, coding and testing are based on it.'),
   h4('Scope'),
-  p('The system is a web application for one school. It covers user and role management, academic notes, timetable and notices, doubt discussion, grievance redressal, read-only result viewing, and remarks with SMS notification to parents, as described in Section 1.4.'),
+  p('The system is a web application for one school. It covers users and roles, notes, timetable and notices, doubts, grievances, read-only results, and remarks with SMS to parents (see Section 1.4).'),
   h4('Definitions and abbreviations'),
   ...table('Definitions used in the SRS', ['Term', 'Meaning'], [
     ['CR', 'Class Representative - a student who may upload notes for the class, subject to teacher approval.'],
@@ -126,7 +126,7 @@ module.exports = () => [
   ], [22, 78]),
   h3('2.4.2 Overall description'),
   h4('Product perspective'),
-  p('The system is a new, self-contained product. It runs on a Java web server and stores data in a MySQL database. Users access it through a web browser. The only external system is an optional SMS gateway reached over HTTPS (see the architecture and deployment diagrams in Section 3.1).'),
+  p('It is a new, stand-alone system. It runs on a Java web server and keeps data in a MySQL database. Users open it in a web browser. The only outside system is an optional SMS gateway (see the architecture and deployment diagrams in Section 3.1).'),
   h4('Product functions'),
   ...bullets(['Authenticate users and enforce role-based access.', 'Manage notes with an approval workflow.', 'Maintain timetables with one-day changes, and publish targeted notices.',
     'Support class-wise doubt discussion.', 'Accept and track grievances with optional anonymity.', 'Record, publish and display results.',
@@ -140,18 +140,18 @@ module.exports = () => [
     ['Parent (indirect)', 'Receives SMS only; no interaction with the web interface.', 'When notified'],
   ], [22, 58, 20]),
   h4('Operating environment'),
-  p('Server: any operating system with JDK 17 or later, Apache Tomcat 10.1 and MySQL 8 (or MariaDB 10.6+). Client: any modern web browser (Chrome, Edge, Firefox, Safari) on a computer or a mobile phone.'),
+  p('Server: any operating system with JDK 17 or later, Apache Tomcat 10.1 and MySQL 8 (or MariaDB 10.6+). Client: any modern browser (Chrome, Edge, Firefox, Safari) on a computer or phone.'),
   h4('Design and implementation constraints'),
   ...bullets(['Must be implemented in Java with JSP, Servlets, JDBC and MySQL (as approved in the proforma).',
-    'Visual Basic / MS-Access and C/C++ for database management are not used (as required by the project guidelines).',
+    'Visual Basic / MS-Access and C/C++ are not used for the database (as per the project guidelines).',
     'Passwords must never be stored in plain text.', 'Parents must not need a login.']),
   h4('Assumptions and dependencies'),
-  ...bullets(['Each student belongs to exactly one class, and each class-subject has at most one subject teacher.',
-    'The school provides parents\' mobile numbers. If a number is missing, the SMS is skipped and the teacher is told.',
-    'For real SMS delivery, the school subscribes to an SMS gateway that accepts HTTP requests.']),
+  ...bullets(['Each student is in exactly one class, and each subject of a class has at most one subject teacher.',
+    'The school gives parents\' mobile numbers. If a number is missing, the SMS is skipped and the teacher is told.',
+    'To send real SMS, the school needs an account with an SMS gateway that accepts HTTP requests.']),
 
   h3('2.4.3 Functional requirements'),
-  p('Each functional requirement has an identifier (FR-module.number), which is used again in the test cases (Chapter 6).'),
+  p('Each functional requirement has an ID (FR-module.number), which is used again in the test cases in Chapter 6.'),
   ...table('Functional requirements - Module 1: User Authentication and Role Management', ['ID', 'Requirement', 'Priority'], [
     FR('FR-1.1', 'The system shall authenticate users by e-mail (case-insensitive) and password.'),
     FR('FR-1.2', 'The system shall identify the role (Student, CR, Teacher, Administrator) and open the matching dashboard.'),
@@ -252,15 +252,15 @@ module.exports = () => [
 
   // ------------------------------------------------------------------ 2.5
   h2('2.5 Software Engineering Paradigm Applied'),
-  p('The **incremental process model** was used. The overall requirements and architecture were defined first. The system was then built and delivered in seven increments, one per module, in the order of dependency: every module depends on authentication and roles (increment 1), and later modules reuse the notification, file storage and teaching-assignment features built in earlier increments.'),
+  p('I used the **incremental process model**. First I fixed the overall requirements and architecture. Then I built the system in seven parts (increments), one per module, in order of dependency: every module needs login and roles (increment 1), and later modules reuse the notifications, file storage and teaching assignments made in earlier ones.'),
   ...fig('incremental_model.png', 'Incremental model followed in the project'),
   p('**Why the incremental model?**'),
   ...bullets([
-    'The synopsis already divides the system into seven loosely coupled modules - a natural fit for increments.',
-    'A working, tested system was available after the first increment and grew steadily; problems were found early.',
-    'Each increment was small enough to design, code and test in one to two weeks (Section 2.3).',
-    'After every increment, the **complete automated test suite of all earlier increments was run again (regression testing)**, so new code did not break existing features.',
-    'Changes requested during review could be included in a later increment without disturbing completed ones.',
+    'The synopsis already splits the system into seven separate modules, which fit naturally as increments.',
+    'After the first increment I already had a working, tested system that kept growing, so problems were found early.',
+    'Each increment was small enough to design, code and test in one or two weeks (Section 2.3).',
+    'After every increment I ran **all the automated tests of the earlier increments again (regression testing)**, so new code did not break old features.',
+    'Changes suggested during review could be added in a later increment without disturbing finished ones.',
   ]),
   ...table('Increments delivered', ['Increment', 'Module', 'Main deliverables', 'Tests added'], [
     ['1', 'Authentication & Role Management', 'Login, roles, filters, dashboards, user management, profile', 'Login, access control, CSRF, user CRUD'],
