@@ -12,7 +12,7 @@ module.exports = () => [
   h2('2.1 Identification of Need'),
   h3('2.1.1 Study of the existing system'),
   p('I studied how a school works today, one function at a time. The table below shows how each type of information moves now and what goes wrong.'),
-  ...table('Study of the existing manual system', ['Function', 'How it is done today', 'Observed weakness'], [
+  ...table('Study of the existing manual system', ['Function', 'How it is done today', 'Weakness'], [
     ['Class notes', 'Teacher writes on the board; students copy. Absent students borrow a classmate\'s notebook.', 'Depends on physical presence; copies are incomplete; no record of what was taught.'],
     ['Timetable', 'Printed weekly timetable on the classroom wall. Substitutions announced verbally on the same day.', 'Changes reach only those present; no history of changes.'],
     ['Notices', 'Circulars read in assembly and pinned on the notice board.', 'Missed by absent students; removed after a few days; no targeting by class.'],
@@ -23,10 +23,11 @@ module.exports = () => [
   ], [16, 42, 42]),
   h3('2.1.2 Fact-finding techniques used'),
   ...bullets([
-    '**Synopsis and school practice** - I started from the problems listed in the synopsis.',
-    '**Observation** of how a school handles notices, timetables, diaries and result sheets.',
-    '**Talking to users** - I asked students (including CRs) and teachers how they get and share information now, and what they would like to change.',
-    '**Looking at documents** - I checked sample timetables, notices, school diaries and mark sheets to decide what data to store (for example roll number, section, period timings and CBSE-style grades).',
+    '**Study of the approved synopsis** - the problems and the seven modules listed in the synopsis were the starting point.',
+    '**Review of the existing manual methods** - I listed how notices, timetables, notes, doubts, complaints, results and diary remarks are usually handled in schools (notice board, announcements, paper diary, WhatsApp groups) and what goes wrong with each (Table 2.1).',
+    '**Discussion with the project guide** - the requirements, modules and design were discussed with my guide while preparing the synopsis and during development.',
+    '**Prototyping** - Module 1 (login and dashboards) was built first and checked, and the later modules were planned on that base.',
+    '**Common school formats** - the data items were chosen from formats commonly used in schools, such as class and section, roll number, period timings and CBSE-style grades.',
   ]),
   h3('2.1.3 Stakeholders and their needs'),
   ...table('Stakeholders and their needs', ['Stakeholder', 'Main needs from the system'], [
@@ -52,7 +53,7 @@ module.exports = () => [
   // ------------------------------------------------------------------ 2.2
   h2('2.2 Feasibility Study'),
   h3('2.2.1 Technical feasibility'),
-  p('The system uses free, well-known technologies: Java, Jakarta Servlets/JSP, JDBC, MySQL and Apache Tomcat. No special hardware is needed; an ordinary desktop can be the server. I have studied Java, databases and web programming in BCA. I first made a small prototype of Module 1 (login and dashboards) to check that everything works together. So the project is **technically feasible**.'),
+  p('The system uses free, well-known technologies: Java, Jakarta Servlets/JSP, JDBC, MySQL and Apache Tomcat. No special hardware is needed; an ordinary desktop can be the server. I have studied Java, databases and web programming in BCA. Module 1 (login and dashboards) was built first, which showed that these technologies work well together. So the project is **technically feasible**.'),
   h3('2.2.2 Operational feasibility'),
   p('Students and teachers already use web browsers and mobile phones. The screens use simple forms, clear menus for each role and plain language. The system does not change how the school works: teachers teach and check work as before and just enter the information once in the portal. Parents do not need to learn anything because they get SMS. So the project is **operationally feasible**.'),
   h3('2.2.3 Economic feasibility'),

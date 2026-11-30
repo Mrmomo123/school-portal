@@ -106,6 +106,7 @@ function table(caption, head, rows, widths, opts = {}) {
 
 /** Image with a numbered caption below. widthIn = max width; maxHIn limits height. */
 function fig(file, caption, widthIn = CONTENT_IN, maxHIn = 8.3) {
+  if (process.env.SHORT && file.startsWith('ui/')) { widthIn = Math.min(widthIn || CONTENT_IN, 4.2); maxHIn = Math.min(maxHIn || 8.3, 3.1); }
   reg.fig += 1;
   const num = `Figure ${reg.chapter}.${reg.fig}`;
   reg.figures.push({ text: `${num}: ${caption}` });
@@ -124,11 +125,12 @@ function fig(file, caption, widthIn = CONTENT_IN, maxHIn = 8.3) {
 
 /** Code listing: one paragraph per line, monospace, light left border. */
 function code(text, size = 16) {
+  if (process.env.SHORT) size = Math.min(size, 14);
   const lines = text.replace(/\t/g, '    ').replace(/\r/g, '').split('\n');
   if (lines.length && lines[lines.length - 1] === '') lines.pop();
   return lines.map((ln, i) => new Paragraph({
     children: [new TextRun({ text: ln.length ? ln : ' ', font: MONO, size })],
-    spacing: { after: 0, line: 220, lineRule: D.LineRuleType.AUTO }, alignment: AlignmentType.LEFT,
+    spacing: { after: 0, line: process.env.SHORT ? 200 : 220, lineRule: D.LineRuleType.AUTO }, alignment: AlignmentType.LEFT,
     border: { left: { style: BorderStyle.SINGLE, size: 6, color: 'A6A6A6', space: 6 } },
     indent: { left: 120 },
     shading: { fill: 'F7F7F7', type: ShadingType.CLEAR, color: 'auto' },

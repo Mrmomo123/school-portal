@@ -71,7 +71,6 @@ function acknowledgement() {
     pb(), c('ACKNOWLEDGEMENT', 28, true, 360),
     p('I want to thank my project guide, **Mr. Aditya Singhania**, for his guidance and helpful suggestions during this project, *"A Web Based Student-Centric School Communication and Academic Support System"*. His experience in Java web development helped me plan the system properly and follow good software engineering practice at each stage.'),
     p('I am thankful to the **School of Computer and Information Sciences (SOCIS), IGNOU**, for giving me the chance to do this project as part of the BCSP-064 course of the BCA programme. The study material on software engineering, databases and Java programming was the base of this work.'),
-    p('I also thank the students and teachers who told me about the day-to-day communication problems in their school. Their experiences helped me understand what the system really needs to do.'),
     p('Finally, I thank my family and friends for their support and patience while I was working on this project.'),
     ...blank(2),
     new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { after: 0 }, children: [new TextRun({ text: 'VIKAS KUMAR RANA', bold: true })] }),
